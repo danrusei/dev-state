@@ -3,149 +3,279 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dev State — Dal Design &amp; Engineering</title>
-  <meta name="description" content="Dal Design indie games and interactive engineering articles on Danube Messaging and distributed systems." />
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0d1117;
-      --surface: #161b22;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #58a6ff;
-      --accent-hover: #79c0ff;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem 1.25rem;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    main {
-      max-width: 680px;
-      width: 100%;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--accent);
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-    }
-
-    h1 {
-      margin: 1rem 0 0.75rem;
-      font-size: clamp(2rem, 4vw, 2.75rem);
-      line-height: 1.15;
-    }
-
-    p {
-      margin: 0 0 1.75rem;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-    }
-
-    .card {
-      display: block;
-      padding: 1.25rem;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      text-decoration: none;
-      color: inherit;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .card h2 {
-      margin: 0 0 0.4rem;
-      font-size: 1.05rem;
-      color: var(--text);
-    }
-
-    .card span {
-      display: block;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    .card .cta {
-      margin-top: 0.8rem;
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-
-    .card:hover .cta {
-      color: var(--accent-hover);
-    }
-
-    footer {
-      margin-top: 2.25rem;
-      font-size: 0.875rem;
-      color: var(--muted);
-    }
-  </style>
+  <title>Dev State — Dal Design Games &amp; Distributed Systems</title>
+  <meta name="description" content="Home of Dal Design indie mobile games (The Elements: Spirit Quest, Gatefarer: Cosmic Trade) and Danube Messaging distributed systems engineering." />
+  <link rel="canonical" href="https://dev-state.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dev State — Dal Design Games &amp; Distributed Systems" />
+  <meta property="og:description" content="Dal Design indie games built with Godot and distributed messaging architecture on Danube Messaging." />
+  <meta property="og:url" content="https://dev-state.com/" />
+  <meta property="og:image" content="https://dev-state.com/assets/img/games/the-elements/feature_graphic.png" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <script>try{if(localStorage.getItem("devstate-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <script src="/assets/js/main.js" defer></script>
 </head>
 <body>
-  <main>
-    <span class="badge">dev-state.com &middot; Rebuild in progress</span>
-    <h1>Dev State &amp; Dal Design</h1>
-    <p>
-      We are building a new home for <strong>Dal Design</strong> games and interactive technical articles on
-      <strong>Danube Messaging</strong> and distributed systems.
-    </p>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <section class="cards" aria-label="Featured links">
-      <a class="card" href="https://play.google.com/store/apps/details?id=com.theelements.game&hl=en" target="_blank" rel="noopener noreferrer">
-        <h2>The Elements — Dal Design</h2>
-        <span>Our published mobile game on Google Play.</span>
-        <span class="cta">View on Google Play &rarr;</span>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Dev State home">
+        <img src="/assets/img/favicon.svg" alt="" width="32" height="32" />
+        <span class="brand-text">
+          <span class="brand-name">Dev State</span>
+          <span class="brand-sub">Dal Design &amp; Systems</span>
+        </span>
       </a>
 
-      <a class="card" href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">
-        <h2>Danube Messaging</h2>
-        <span>Official documentation and architecture guides.</span>
-        <span class="cta">Visit danube-messaging.com &rarr;</span>
-      </a>
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="/games/">Games</a>
+        <a href="/articles/">Articles</a>
+        <a href="/about/">About</a>
+        <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Docs <span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+      </nav>
 
-      <a class="card" href="https://github.com/danrusei" target="_blank" rel="noopener noreferrer">
-        <h2>GitHub</h2>
-        <span>Open-source projects and repositories by Dan Rusei.</span>
-        <span class="cta">github.com/danrusei &rarr;</span>
-      </a>
+      <div class="header-actions">
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+          <svg class="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg class="menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6l-12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="/games/">Games</a>
+        <a href="/articles/">Articles</a>
+        <a href="/about/">About</a>
+        <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Messaging Docs &#8599;</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-stack">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          dev-state.com
+        </span>
+        <h1>
+          <span class="hero-gradient">Indie games &amp; distributed systems.</span>
+        </h1>
+        <p class="lead">
+          Welcome to Dev State — home to <strong>Dal Design</strong>, our independent father-and-son game studio,
+          alongside <strong>Danube Messaging</strong> and upcoming interactive engineering articles.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/games/">Explore Dal Design Games</a>
+          <a class="btn btn-secondary" href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Visit Danube Messaging &#8599;</a>
+        </div>
+      </div>
     </section>
 
-    <footer>&copy; Dev State &amp; Dal Design</footer>
+    <hr class="section-divider" />
+
+    <section class="section" aria-labelledby="games-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-eyebrow section-eyebrow-studio">Pillar 01 &middot; Dal Design</span>
+            <h2 id="games-heading">Thoughtful mobile games, zero tracking</h2>
+            <p class="section-sub">
+              Built with Godot for Android. Every title plays offline with no ads, no accounts, and zero data collected.
+            </p>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="/games/">All Dal Design games &rarr;</a>
+        </div>
+
+        <div class="games-grid">
+          <article class="game-card">
+            <a class="game-card-media" href="/games/the-elements/">
+              <img src="/assets/img/games/the-elements/feature_graphic.png" alt="The Elements: Spirit Quest — Element spirits around a cauldron in Whispering Meadow" width="1024" height="500" loading="eager" />
+            </a>
+            <div class="game-card-body">
+              <div class="game-card-head">
+                <img class="game-card-icon" src="/assets/img/games/the-elements/icon_512.png" alt="The Elements icon" width="56" height="56" />
+                <div class="game-card-title-wrap">
+                  <span class="badge badge-live">Available on Google Play</span>
+                  <h3 class="game-card-title">The Elements: Spirit Quest</h3>
+                </div>
+              </div>
+              <p class="game-card-desc">
+                A kids' adventure: calm grumpy critters, mix magic Elements, explore 8 worlds!
+              </p>
+              <div class="chip-row">
+                <span class="chip">Ages 6–12</span>
+                <span class="chip">No Ads</span>
+                <span class="chip">Offline</span>
+              </div>
+              <div class="game-card-actions">
+                <a class="btn btn-primary btn-sm" href="/games/the-elements/">Explore Game</a>
+                <a class="btn btn-secondary btn-sm" href="https://play.google.com/store/apps/details?id=com.theelements.game&hl=en" target="_blank" rel="noopener noreferrer">Google Play &#8599;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <a class="game-card-media" href="/games/gatefarer/">
+              <img src="/assets/img/games/gatefarer/feature_graphic.png" alt="Gatefarer: Cosmic Trade — A starship launching through a hexagonal warp gate" width="1024" height="500" loading="eager" />
+            </a>
+            <div class="game-card-body">
+              <div class="game-card-head">
+                <img class="game-card-icon" src="/assets/img/games/gatefarer/icon_512.png" alt="Gatefarer icon" width="56" height="56" />
+                <div class="game-card-title-wrap">
+                  <span class="badge badge-soon">Coming Soon &middot; Android</span>
+                  <h3 class="game-card-title">Gatefarer: Cosmic Trade</h3>
+                </div>
+              </div>
+              <p class="game-card-desc">
+                Trade, mine and lead your crew across real star systems to the galaxy's heart.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Turn-Based</span>
+                <span class="chip">No Ads</span>
+                <span class="chip">Offline</span>
+              </div>
+              <div class="game-card-actions">
+                <a class="btn btn-primary btn-sm" href="/games/gatefarer/">Preview Gatefarer</a>
+                <a class="btn btn-ghost btn-sm" href="/the-elements-public/gatefarer/privacy-policy/">Privacy Policy</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <section class="section" aria-labelledby="danube-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-eyebrow">Pillar 02 &middot; Engineering</span>
+            <h2 id="danube-heading">Danube Messaging &amp; Technical Articles</h2>
+            <p class="section-sub">
+              Lightweight distributed messaging in Rust, built for cloud-native systems and AI agents.
+            </p>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="/articles/">Articles hub &rarr;</a>
+        </div>
+
+        <div class="spotlight-card">
+          <div class="spotlight-grid">
+            <div class="spotlight-copy">
+              <span class="badge badge-tech">Open Source &middot; Written in Rust</span>
+              <h3>Danube Messaging</h3>
+              <p>
+                An open-source distributed pub/sub, event-streaming, and task-queuing platform packaged into a single
+                high-performance Rust binary — no JVM and no ZooKeeper. Define topic behavior through declarative
+                <strong>Intents</strong> (<code>realtime</code>, <code>event_stream</code>, <code>task_queue</code>,
+                <code>audit_log</code>), scale across clusters with embedded Raft consensus, stream straight into
+                Apache Iceberg, and manage clusters through an AI-ready MCP control plane.
+              </p>
+              <div class="btn-row">
+                <a class="btn btn-primary" href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">
+                  Read Official Docs at danube-messaging.com &rarr;
+                </a>
+                <a class="btn btn-secondary" href="https://github.com/danrusei" target="_blank" rel="noopener noreferrer">
+                  GitHub &#8599;
+                </a>
+              </div>
+            </div>
+
+            <div class="arch-grid" aria-label="Danube Messaging architecture highlights">
+              <div class="arch-item">
+                <strong>Single Rust Binary</strong>
+                <span>Broker, CLI, Schema Registry, Admin BFF, and MCP server in one binary.</span>
+              </div>
+              <div class="arch-item">
+                <strong>Embedded Raft Consensus</strong>
+                <span>Zero external coordinator dependencies for metadata and cluster coordination.</span>
+              </div>
+              <div class="arch-item">
+                <strong>Declarative Intents</strong>
+                <span>Topics map high-level workload intents to durability and delivery guarantees.</span>
+              </div>
+              <div class="arch-item">
+                <strong>Tiered Storage &amp; Iceberg</strong>
+                <span>WAL persistence with S3/GCS/Azure tiering and direct Apache Iceberg streaming.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="teaser-banner">
+          <div class="teaser-banner-copy">
+            <h3>Interactive Engineering Articles</h3>
+            <p>Visual walkthroughs and interactive deep dives into Danube Messaging and distributed systems are on the way.</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="/articles/">View Articles Status &rarr;</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/assets/img/favicon.svg" alt="" width="28" height="28" />
+            <span class="brand-name">Dev State</span>
+          </a>
+          <p class="footer-desc">
+            Home of <strong>Dal Design</strong> indie games and engineering notes on <strong>Danube Messaging</strong> and distributed systems.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Dev State</h3>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/articles/">Articles</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Messaging &#8599;</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Dal Design</h3>
+          <ul>
+            <li><a href="/games/">Studio &amp; Games</a></li>
+            <li><a href="/games/the-elements/">The Elements: Spirit Quest</a></li>
+            <li><a href="/games/gatefarer/">Gatefarer: Cosmic Trade</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Legal &amp; Support</h3>
+          <ul>
+            <li><a href="/the-elements-public/privacy-policy/">The Elements Privacy Policy</a></li>
+            <li><a href="/the-elements-public/gatefarer/privacy-policy/">Gatefarer Privacy Policy</a></li>
+            <li><a href="mailto:theelements-support@gmail.com">Dal Design Game Support</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Dev State &amp; Dal Design. Built with clean HTML, CSS &amp; JS.</span>
+        <span>Hosted on Cloudflare Workers</span>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
-
