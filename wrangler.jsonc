@@ -1,0 +1,9 @@
+{
+  "name": "dev-state",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  }
+}
+
