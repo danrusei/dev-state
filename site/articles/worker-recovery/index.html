@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What happens when message processing fails? | Dev State</title>
+  <meta name="description" content="Follow three jobs through a Rust worker, two retries and a Danube dead-letter queue. Inspect the failure, fix the parser and replay one record." />
+  <link rel="canonical" href="https://dev-state.com/articles/worker-recovery/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="What happens when message processing fails? | Dev State" />
+  <meta property="og:description" content="Follow three jobs through a Rust worker, two retries and a Danube dead-letter queue. Inspect the failure, fix the parser and replay one record." />
+  <meta property="og:url" content="https://dev-state.com/articles/worker-recovery/" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <script>try{if(localStorage.getItem("devstate-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <script src="/assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="/articles/worker-recovery/retries.css" />
+  <script defer src="/articles/worker-recovery/retries.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Dev State home">
+        <img src="/assets/img/favicon.svg" alt="" width="32" height="32" />
+        <span class="brand-text">
+          <span class="brand-name">Dev State</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="/games/">Games</a>
+        <a href="/articles/" aria-current="page">Danube Articles</a>
+        <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Docs <span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+        <a href="/about/">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+          <svg class="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg class="menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6l-12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="/games/">Games</a>
+        <a href="/articles/" aria-current="page">Danube Articles</a>
+        <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Docs &#8599;</a>
+        <a href="/about/">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container jobs">
+    <article>
+      <header class="prose">
+        <a class="series" href="/articles/">← Danube in Action</a>
+        <h1>What happens when message processing fails?</h1>
+        <p class="intro">Retries, exponential backoff and dead-letter queues with Danube.</p>
+        <p>Imagine a document upload service. Each time someone uploads a file, the service publishes a job to a Danube topic. A <strong>worker</strong> is a background application that consumes those messages and does the work. In this example, it’s a Rust program that reads each document record and adds it to a search index.</p>
+        <p>When indexing succeeds, the worker sends an acknowledgement (<strong>ACK</strong>). When it fails, the worker sends a negative acknowledgement (<strong>NACK</strong>) with a reason. Danube uses the subscription’s failure policy to decide when to deliver the message again and when to stop retrying.</p>
+        <p>What if the search service is briefly unavailable? What if the worker can’t parse the document at all? Follow three jobs below. After two unsuccessful retries, Danube sends the failed message to a <strong>dead-letter queue (DLQ)</strong>, a separate topic where you can inspect it, fix the cause and replay it.</p>
+      </header>
+
+      <figure class="trace" aria-labelledby="trace-title">
+        <figcaption><strong id="trace-title">Document indexer</strong><span>Interactive replay · time compressed</span></figcaption>
+        <svg viewBox="0 0 640 280" role="img" aria-labelledby="trace-name trace-description">
+          <title id="trace-name">Delivery history by job ID</title>
+          <desc id="trace-description">101 succeeds immediately. 102 succeeds on retry. 103 fails three times and reaches the DLQ. After repair its replay succeeds.</desc>
+          <g class="head">
+            <text x="54" y="35">Job</text><text x="160" y="35">First</text><text x="266" y="35">Retry 1</text>
+            <text x="372" y="35">Retry 2</text><text x="478" y="35">Park</text><text x="584" y="35">Replay</text>
+          </g>
+          <path class="lines" d="M107 53H631M107 125H631M107 197H631M107 267H631"/>
+          <text x="54" y="95">101</text><text x="54" y="167">102</text><text x="54" y="239">103</text>
+          <g class="event ack" data-step="1" transform="translate(160 88)">
+            <path d="M-64 0H-43"/><rect x="-43" y="-22" width="86" height="44" rx="10"/><text y="7">ACK</text>
+          </g>
+          <g class="event nack" data-step="1" transform="translate(160 160)">
+            <path d="M-64 0H-43"/><rect x="-43" y="-22" width="86" height="44" rx="10"/><text y="7">NACK</text>
+          </g>
+          <g class="event ack" data-step="2" transform="translate(266 160)">
+            <path d="M-64 0H-43"/><rect x="-43" y="-22" width="86" height="44" rx="10"/><text y="7">ACK</text>
+          </g>
+          <g class="event nack" data-step="1" transform="translate(160 232)">
+            <path d="M-64 0H-43"/><rect x="-43" y="-22" width="86" height="44" rx="10"/><text y="7">NACK</text>
+          </g>
+          <g class="event nack" data-step="2" transform="translate(266 232)">
+            <path d="M-64 0H-43"/><rect x="-43" y="-22" width="86" height="44" rx="10"/><text y="7">NACK</text>
+          </g>
+          <g class="event nack" data-step="3" transform="translate(372 232)">
+            <path d="M-64 0H-43"/><rect x="-43" y="-22" width="86" height="44" rx="10"/><text y="7">NACK</text>
+          </g>
+          <g class="event dlq" data-step="4" transform="translate(478 232)">
+            <path d="M-64 0H-43"/><rect x="-43" y="-22" width="86" height="44" rx="10"/><text y="7">DLQ</text>
+          </g>
+          <g class="event ack" data-step="7" transform="translate(584 232)">
+            <path d="M-64 0H-43"/><rect x="-43" y="-22" width="86" height="44" rx="10"/><text y="7">ACK</text>
+          </g>
+        </svg>
+        <div class="tools" hidden>
+          <button type="button" id="advance">Run three jobs</button>
+          <button type="button" id="reset">Reset</button>
+          <span id="count"></span>
+        </div>
+        <p id="status" aria-live="polite">An ACK confirms success. A NACK reports failure. Follow job 103 through two retries, the dead-letter topic and a successful replay.</p>
+        <div id="inspection" hidden>
+          <strong>Dead-letter record · offset 0</strong>
+          <dl><dt>Payload</dt><dd>103|contract</dd><dt>Subscription</dt><dd>indexers</dd><dt>Source offset</dt><dd>2</dd><dt>Attempt</dt><dd>3</dd><dt>Reason</dt><dd>unsupported delimiter</dd></dl>
+        </div>
+      </figure>
+
+      <section class="prose">
+        <h2>Three jobs, two kinds of failure</h2>
+        <p>Each record contains a job ID and a document type. The worker splits the record at a comma. To keep the example self-contained, a local file named after the job ID stands in for an entry in the search index.</p>
+        <ul>
+          <li><strong>101,invoice</strong> succeeds on the first delivery.</li>
+          <li><strong>102,receipt</strong> hits a simulated index outage on the first attempt. The service recovers and the same record succeeds on the next delivery.</li>
+          <li><strong>103|contract</strong> uses a pipe. The original parser expects a comma. All three attempts fail with <code>unsupported delimiter</code>.</li>
+        </ul>
+        <p>During the first retry delay for 102, the worker already tried 103. The broker could deliver another job while the receipt waited. That’s useful for independent jobs. If your application needs strict ordering, consider what should happen when an earlier job fails.</p>
+
+        <h2>Where the retry decision lives</h2>
+        <p>We created <code>/default/documents</code> with the <code>task_queue</code> intent. On Danube v0.22.0 that starts with five retries. We shortened the policy for the <code>indexers</code> subscription so the experiment finishes quickly.</p>
+        <pre tabindex="0" aria-label="Configure retries for the indexers subscription"><code>danube topic subscription failure-policy set /default/documents \
+  -s indexers --max-redelivery-count 2 --ack-timeout-ms 10000 \
+  --base-redelivery-delay-ms 500 --max-redelivery-delay-ms 2000 \
+  --backoff-strategy exponential --poison-policy dead_letter \
+  --dead-letter-topic /default/documents-dlq</code></pre>
+        <p><strong>Two retries means three deliveries.</strong> The worker lets the broker schedule them by passing <code>None</code> for the delay. The configured backoff grows from a 500 ms base up to a two-second cap. Actual delivery times also depend on when the broker checks for work.</p>
+        <pre tabindex="0" aria-label="Negative acknowledgement in Rust"><code>consumer.nack(&amp;msg, None, Some(reason.into())).await?;</code></pre>
+        <p>One detail mattered in our test. We first changed the policy after the worker had subscribed. The CLI showed the new limit, yet we observed a fourth delivery. Setting the policy <strong>before starting the worker</strong> gave us the expected three deliveries on v0.22.0.</p>
+
+        <h2>Inspect the failure before replaying it</h2>
+        <p>After the third rejection, Danube wrote the contract to <code>/default/documents-dlq</code>. We used <code>topic peek</code> to find the payload without moving a subscription cursor. A separate Rust consumer read the diagnostic attributes attached to the record.</p>
+        <pre tabindex="0" aria-label="Selected attributes read from the dead-letter topic"><code>x-original-topic          /default/documents
+x-original-subscription   indexers
+x-original-topic-offset   2
+x-delivery-attempt        3
+x-failure-reason          unsupported delimiter</code></pre>
+        <p>The job failed consistently on the same input. We started the repaired worker, which accepts both commas and pipes, on the same subscription. Then we replayed one record starting at <strong>DLQ offset 0</strong>. That offset belongs to the dead-letter topic. The original job was at offset 2 on the source topic.</p>
+        <pre tabindex="0" aria-label="Inspect the dead-letter topic and replay one record"><code>danube topic peek /default/documents-dlq --count 5
+danube topic dlq replay /default/documents \
+  -s indexers --start-offset 0 --max-messages 1</code></pre>
+
+        <h2>Why three jobs leave four records</h2>
+        <figure>
+          <img src="/assets/img/articles/worker-recovery/replay-offsets.svg" width="700" height="320" alt="The source topic retains jobs 101, 102 and 103 at offsets 0, 1 and 2. Failed job 103 goes to DLQ offset 0. Replay appends 103 at source offset 3."/>
+          <figcaption>Retries reuse the source offset. Replay appends a new record with the same job ID.</figcaption>
+        </figure>
+        <p>The repaired worker received <code>103|contract</code> at source offset 3 with delivery count 1. Its replay headers identified the DLQ and the <code>indexers</code> subscription. The original dead-letter record was still readable afterward.</p>
+        <p>An independent audit subscription read <strong>101, 102, 103, 103</strong> from the source. That’s the operational risk of replay. Other readers can see the new record too. Replaying offset 0 again could repeat the work.</p>
+        <p>Our indexer writes one file per job ID, so writing the same result again replaces that file. For a payment or notification service, use a stable business ID to guard the external operation. A source offset alone won’t recognize this replay.</p>
+
+        <h2>Run it locally</h2>
+        <p>Use Linux or WSL with the <a href="https://danube-messaging.com/getting-started/local/">Danube executable</a>, Rust and <code>protoc</code>. The script starts its own <a href="https://danube-messaging.com/getting-started/broker-modes/">standalone broker</a> and removes its temporary data on exit.</p>
+        <pre tabindex="0" aria-label="Run the Rust and CLI example"><code>git clone https://github.com/danube-messaging/danube-examples.git
+cd danube-examples/worker-recovery
+bash run.sh</code></pre>
+        <p>Look for three rejections for 103, the new offset after replay and the final <code>PASS</code>. The script checks delivery counts, message attributes, the retained DLQ record and all three output files.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://github.com/danube-messaging/danube-examples/tree/main/worker-recovery">Rust and CLI example ↗</a>
+          <a class="btn btn-secondary" href="https://danube-messaging.com/concepts/subscriptions/#handle-failing-messages">Failure policies ↗</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-line">
+      <span>&copy; 2026 Dev State &amp; DAL Design</span>
+      <a href="/games/">Games</a>
+      <a href="/articles/">Danube Articles</a>
+      <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Docs &#8599;</a>
+      <a href="/about/">About</a>
+      <a href="mailto:theelements-support@gmail.com">Game support</a>
+    </div>
+  </footer>
+</body>
+</html>

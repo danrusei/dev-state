@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" font-family="system-ui,sans-serif" font-size="23">
+  <title>Job 103 moves through the DLQ and back to the source</title>
+  <rect width="700" height="320" rx="16" fill="#101a2b"/>
+  <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#adc4df"/></marker></defs>
+  <text x="30" y="40" fill="#cbd5e1">Source topic · /default/documents</text>
+  <text x="30" y="239" fill="#cbd5e1">Dead-letter topic</text>
+  <text x="30" y="275" fill="#b9a7ff">/default/documents-dlq</text>
+  <g transform="translate(104 102)" text-anchor="middle">
+    <rect x="-72" y="-42" width="144" height="84" rx="12" fill="#192b42" stroke="#62c6fb" stroke-width="2"/>
+    <text y="-5" fill="#fff" font-weight="650">Job 101</text>
+    <text y="25" fill="#b6cee6">Offset 0</text>
+  </g>
+  <g transform="translate(268 102)" text-anchor="middle">
+    <rect x="-72" y="-42" width="144" height="84" rx="12" fill="#192b42" stroke="#62c6fb" stroke-width="2"/>
+    <text y="-5" fill="#fff" font-weight="650">Job 102</text>
+    <text y="25" fill="#b6cee6">Offset 1</text>
+  </g>
+  <g transform="translate(432 102)" text-anchor="middle">
+    <rect x="-72" y="-42" width="144" height="84" rx="12" fill="#192b42" stroke="#ffbd5b" stroke-width="2"/>
+    <text y="-5" fill="#fff" font-weight="650">Job 103</text>
+    <text y="25" fill="#b6cee6">Offset 2</text>
+  </g>
+  <g transform="translate(596 102)" text-anchor="middle">
+    <rect x="-72" y="-42" width="144" height="84" rx="12" fill="#192b42" stroke="#58dfbb" stroke-width="2"/>
+    <text y="-5" fill="#fff" font-weight="650">Job 103</text>
+    <text y="25" fill="#b6cee6">Offset 3</text>
+  </g>
+  <g transform="translate(432 256)" text-anchor="middle">
+    <rect x="-72" y="-42" width="144" height="84" rx="12" fill="#192b42" stroke="#b9a7ff" stroke-width="2"/>
+    <text y="-5" fill="#fff" font-weight="650">Job 103</text>
+    <text y="25" fill="#b6cee6">Offset 0</text>
+  </g>
+  <g fill="none" stroke="#adc4df" stroke-width="3" marker-end="url(#tip)">
+    <path d="M432 145V212"/><path d="M505 256H596V146"/>
+  </g>
+  <text x="411" y="187" fill="#ffbd5b" text-anchor="end">3 failures</text>
+  <text x="579" y="187" fill="#58dfbb" text-anchor="end">Replay</text>
+</svg>
