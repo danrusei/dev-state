@@ -1,0 +1,57 @@
+.telemetry { max-width: 860px; padding-block: clamp(2rem,5vw,4rem) 6rem; }
+.prose { max-width: 736px; margin-inline: auto; }
+.series { font-weight: 650; }
+.telemetry h1 { margin: 1.2rem 0; line-height: 1.09; text-wrap: balance; }
+.telemetry h2 { margin: 2.4rem 0 1rem; letter-spacing: -.03em; text-wrap: balance; }
+.telemetry p { margin-block: 1.1rem; font-size: 1.08rem; line-height: 1.7; }
+.telemetry .intro { font-size: clamp(1.1rem,2vw,1.3rem); }
+.telemetry a:not(.btn) { color: var(--accent-strong); text-decoration: underline; text-underline-offset: .18em; }
+.telemetry .btn-primary { color: var(--bg); background: var(--text); }
+.telemetry code { font: .9em var(--font-mono); }
+.telemetry p code { overflow-wrap: anywhere; background: var(--surface); padding: .08em .2em; border-radius: 4px; }
+.telemetry pre { padding: 1rem; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--bg-elevated); overflow-x: auto; line-height: 1.65; }
+.telemetry table { width: 100%; text-align: left; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.telemetry th,.telemetry td { padding: .6rem .8rem; border-bottom: 1px solid var(--border-strong); }
+.telemetry th { background: var(--surface); }
+.telemetry td i,.telemetry caption,.prose figcaption,.plant span { color: var(--muted); font-size: .92rem; }
+.telemetry caption { text-align: left; padding-block: .6rem; }
+.telemetry figure { margin: 1.8rem auto; }
+.telemetry .prose img { width: 100%; height: auto; border-radius: 16px; }
+.prose figcaption { margin-top: .55rem; text-align: center; }
+.plant { border:1px solid var(--border-strong); background:var(--bg-elevated); border-radius:20px; box-shadow:var(--shadow-md); overflow:hidden; }
+.plant figcaption,.tools:not([hidden]) { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; padding:1rem 4%; }
+.plant figcaption { justify-content:space-between; border-bottom:1px solid var(--border); }
+.plant svg { width:100%; display:block; font:600 22px var(--font-sans); }
+.zone { fill:var(--accent-soft); }
+.factory { color:var(--accent-strong); }
+.uplink { color:var(--success); }
+.labels { text-anchor:middle; fill:var(--text); }
+#break,.plant[data-link="Offline"] .uplink { color:var(--studio); }
+.plant[data-link="Offline"] .uplink path:first-child { stroke-dasharray:6 6; }
+.counts { display:grid; grid-template-columns:repeat(3,1fr); margin:0; text-align:center; }
+.counts div + div { border-left:1px solid var(--border-strong); }
+.counts dt { font-size:.94rem; color:var(--text-secondary); }
+.counts dd { margin:0; font:bold 2rem/1.4 var(--font-mono); }
+.strip { margin:1.2rem 4% .45rem; display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:4px; }
+.strip span { border:1px solid var(--border-strong); font:600 .94rem/2.3 var(--font-mono); text-align:center; border-radius:6px; color:var(--text); }
+.strip .there { background:var(--success-soft); border-color:var(--success); }
+.strip .held { background:var(--studio-soft); border-color:var(--studio); }
+.strip .future { color:var(--muted); border-style:dashed; }
+.tools button { background:var(--surface); color:var(--text); font:650 .96rem var(--font-sans); border:1px solid var(--border-strong); border-radius:10px; padding:.7rem 1rem; cursor:pointer; }
+#advance { color:var(--bg); background:var(--text); }
+#advance[aria-disabled=true] { opacity:.65; cursor:progress; }
+#status { padding:1rem 4%; margin:0; background:var(--surface); font-size:1rem; min-height:5.5rem; }
+@media (prefers-reduced-motion:no-preference) {
+  .plant[data-link="Retrying"] .uplink path:first-child { stroke-dasharray:14 10; animation:send .6s linear infinite; }
+  .strip span { transition:background .35s,border-color .35s; }
+  @keyframes send { to { stroke-dashoffset:-48; } }
+}
+@media (max-width:540px) {
+  .plant svg { font-size:24px; }
+  .tools button { padding:.65rem; font-size:.88rem; }
+  .counts dt,.strip span { font-size:.8rem; }
+  .strip { gap:2px; }
+  .counts dd { font-size:1.5rem; }
+  .telemetry td,.telemetry th { padding:.55rem .25rem; font-size:.85rem; }
+  .telemetry pre { padding:.7rem; font-size:.92rem; }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" font-family="system-ui,sans-serif" font-size="22" text-anchor="middle">
+  <title>Reading 4, two acknowledgements</title>
+  <rect width="720" height="370" fill="#101a2b"/>
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#abc4db"/></marker></defs>
+  <g fill="#f3f6fa" font-weight="650">
+    <text x="77" y="38">Press 3</text><text x="360" y="38">Edge</text><text x="640" y="38">Cloud</text>
+  </g>
+  <path d="M77 55V350M360 55V350M640 55V350" stroke="#688196" stroke-dasharray="5 6" stroke-width="2"/>
+  <g stroke="#abc4db" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M77 100H359"/><path d="M360 181H78"/><path d="M360 265H639"/><path d="M640 319H361"/>
+  </g>
+  <text x="215" y="85" fill="#78d8ff">Publish #4 · QoS 1</text>
+  <text x="360" y="135" fill="#78d8ff">Sync local log</text>
+  <text x="215" y="167" fill="#7beac2">PUBACK</text>
+  <rect x="22" y="197" width="676" height="35" rx="8" fill="#303345"/>
+  <text x="360" y="222" fill="#ffcf82">Uplink restored</text>
+  <text x="500" y="254" fill="#78d8ff">Batch with #4</text>
+  <text x="500" y="305" fill="#7beac2">Batch accepted</text>
+  <text x="360" y="351" fill="#78d8ff">Save checkpoint</text>
+</svg>

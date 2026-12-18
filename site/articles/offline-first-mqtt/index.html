@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The factory lost its internet connection. Where did the readings go? | Dev State</title>
+  <meta name="description" content="Cut the uplink, restart Danube Edge offline and follow 12 MQTT readings from a factory press to a cloud broker. Reproduce the test with Docker Compose." />
+  <link rel="canonical" href="https://dev-state.com/articles/offline-first-mqtt/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="The factory lost its internet connection. Where did the readings go? | Dev State" />
+  <meta property="og:description" content="Cut the uplink, restart Danube Edge offline and follow 12 MQTT readings from a factory press to a cloud broker. Reproduce the test with Docker Compose." />
+  <meta property="og:url" content="https://dev-state.com/articles/offline-first-mqtt/" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <script>try{if(localStorage.getItem("devstate-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <script src="/assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="/articles/offline-first-mqtt/telemetry.css" />
+  <script defer src="/articles/offline-first-mqtt/telemetry.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Dev State home">
+        <img src="/assets/img/favicon.svg" alt="" width="32" height="32" />
+        <span class="brand-text">
+          <span class="brand-name">Dev State</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="/games/">Games</a>
+        <a href="/articles/" aria-current="page">Danube Articles</a>
+        <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Docs <span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+        <a href="/about/">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+          <svg class="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg class="menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6l-12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="/games/">Games</a>
+        <a href="/articles/" aria-current="page">Danube Articles</a>
+        <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Docs &#8599;</a>
+        <a href="/about/">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container telemetry">
+    <article>
+      <header class="prose">
+        <a class="series" href="/articles/">← Danube in Action</a>
+        <h1>The factory lost its internet connection. Where did the readings go?</h1>
+        <p class="intro">The cloud dashboard last saw 23°C. On the factory floor, the press is already at 30°C. Its sensor has received an acknowledgement for every reading. How can both be true?</p>
+        <p>We put Danube Edge on the same local network as the sensor. It accepts MQTT messages and saves them on the factory’s disk. A separate connection carries them to a Danube broker in the cloud. We cut that connection, restarted the edge while offline, then checked exactly what reached the cloud.</p>
+      </header>
+
+      <figure class="plant" aria-labelledby="plant-title">
+        <figcaption><strong id="plant-title">Plant 7 · Press 3</strong><span>Interactive replay · time compressed</span></figcaption>
+        <svg viewBox="0 0 660 209" role="img" aria-labelledby="flow-title flow-description">
+          <title id="flow-title">From the press to the cloud</title>
+          <desc id="flow-description">The sensor sends MQTT readings over the local network to Danube Edge. A separate uplink carries them to the cloud. Seven readings wait on disk during the outage.</desc>
+          <rect x="12" y="12" width="374" height="185" rx="18" class="zone"/>
+          <g class="factory" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M56 105V65Q56 52 67 52T78 65V105A20 20 0 1 1 56 105Z"/>
+            <path d="M67 77V118M87 68h8m-8 14h6m-6 14h8"/>
+            <circle cx="67" cy="120" r="9" fill="currentColor"/>
+            <path d="M122 100H249m-10 -9 10 9-10 9"/>
+            <g transform="translate(314 98)">
+              <rect x="-37" y="-35" width="74" height="31" rx="7"/><rect x="-37" y="4" width="74" height="31" rx="7"/>
+              <path d="M-25 -19h5m8 0h5M-25 20h5m8 0h5M15 -19h10M15 20h10"/>
+            </g>
+          </g>
+          <g class="uplink" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3">
+            <path d="M369 100H519m-10 -9 10 9-10 9"/>
+            <path d="M559 125a23 23 0 0 1 -2 -46a34 34 0 0 1 66 8a19 19 0 0 1 0 38Z"/>
+          </g>
+          <g id="break" style="display:none"><circle cx="446" cy="100" r="20" fill="var(--bg-elevated)"/><path d="M436 90l20 20m0 -20-20 20" stroke="currentColor" stroke-width="4"/></g>
+          <g class="labels">
+            <text x="76" y="172">Sensor</text><text x="185" y="80">MQTT</text>
+            <text x="307" y="172">Edge</text><text x="446" y="66" id="link-state">Offline</text>
+            <text x="589" y="172">Cloud</text>
+          </g>
+        </svg>
+        <dl class="counts">
+          <div><dt>Local ACKs</dt><dd id="sent">10</dd></div>
+          <div><dt>Waiting</dt><dd id="pending">7</dd></div>
+          <div><dt>In cloud</dt><dd id="received">3</dd></div>
+        </dl>
+        <div class="strip" aria-hidden="true"><span class="there">1</span><span class="there">2</span><span class="there">3</span><span class="held">4</span><span class="held">5</span><span class="held">6</span><span class="held">7</span><span class="held">8</span><span class="held">9</span><span class="held">10</span><span class="future">11</span><span class="future">12</span></div>
+        <div class="tools" hidden>
+          <button type="button" id="advance">Disconnect uplink</button>
+          <button type="button" id="reset">Reset</button>
+        </div>
+        <p id="status" aria-live="polite">Readings 1–3 reached the cloud. Readings 4–10 waited on the edge, including through a restart. All seven arrived after reconnection, followed by 11 and 12.</p>
+      </figure>
+
+      <section class="prose">
+        <h2>One press, two acknowledgements</h2>
+        <p>Our sensor is a command-line MQTT publisher. Each reading has a sequence number so we can detect a gap or duplicate even if two temperatures happen to match. Here’s the first reading sent after the link went down.</p>
+        <pre tabindex="0" aria-label="MQTT publish inside the sensor container"><code>mosquitto_pub -h edge -V mqttv5 -q 1 \
+  -t sensors/press-3/telemetry \
+  -m '{"seq":4,"temp_c":24}'</code></pre>
+        <p>For this mapped message with the default durability setting, the edge appends the reading to its local write-ahead log and syncs it to disk before returning MQTT <code>PUBACK</code>. The sensor can move on. The cloud could still be hours away from seeing that reading.</p>
+        <figure>
+          <img src="/assets/img/articles/offline-first-mqtt/acknowledgements.svg" width="720" height="370" alt="The sensor publishes reading 4 and gets PUBACK after the edge syncs it to disk. When the uplink returns, the cloud acknowledges a replication batch and the edge advances its checkpoint."/>
+          <figcaption>The first acknowledgement goes to the sensor. The second tells the edge how far replication has progressed.</figcaption>
+        </figure>
+        <p>When the uplink returns, the edge retries from its replication checkpoint. It sends readings in batches and advances the checkpoint after the cloud acknowledges a batch. We saw a retry delay in the logs. A restored connection and a fully current dashboard are two different moments.</p>
+        <h2>What did the restart prove?</h2>
+        <p>The cloud broker stayed up for the entire test. We disconnected only the edge container’s uplink network. That left the factory network intact and let us inspect the cloud topic directly with <code>danube topic peek</code> without moving a consumer’s cursor.</p>
+        <table>
+          <caption>Counts observed at each stage of the test</caption>
+          <thead><tr><th>Stage</th><th>Local ACKs</th><th>Waiting</th><th>Cloud</th></tr></thead>
+          <tbody>
+            <tr><th>Online</th><td>3</td><td>0</td><td>3</td></tr>
+            <tr><th>Uplink down</th><td>7</td><td>4</td><td>3</td></tr>
+            <tr><th>Restarted offline</th><td>10</td><td>7</td><td>3</td></tr>
+            <tr><th>Caught up</th><td>10</td><td>0</td><td>10</td></tr>
+            <tr><th>Live again</th><td>12</td><td>0</td><td>12</td></tr>
+          </tbody>
+        </table>
+        <p>Readings 4–7 were on disk before the restart. We kept the same edge volume, waited for MQTT to come back, then sent 8–10 while the uplink was still down. The cloud still had three. We calculated the waiting count by subtracting cloud records from successful local publishes.</p>
+        <p>After the cloud caught up, we sent 11 and 12. A new subscription read from the earliest retained event and checked every payload in order. All twelve appeared once in this run. MQTT QoS 1 allows redelivery, so a production consumer should still handle duplicates, for example with a stable device ID and sequence number that survives reboots.</p>
+
+        <h2>What needs to be in place before an outage?</h2>
+        <p><strong>A confirmed destination.</strong> The edge registered with the cloud before we cut the link. This mapping captures the device name from the MQTT topic and sends the readings to a single Danube topic.</p>
+        <pre tabindex="0" aria-label="Edge mapping"><code>topic_mappings:
+  - mqtt_pattern: "sensors/+/telemetry"
+    danube_topic: "/plant-7/telemetry"
+    extract_attributes:
+      device_id: "$1"</code></pre>
+        <p>The consumer verified <code>device_id=press-3</code>, the original MQTT topic and <code>edge.node_id=plant-7</code>. The edge could reopen this topic offline using its saved registration. A new installation still needs an initial connection. If you enforce a schema, the edge also needs its cached definition.</p>
+        <p><strong>Enough disk and a working local network.</strong> At 200 readings per second and 1 KB per reading, a day offline means about 17 GB of payload alone. Budget extra for log overhead, retained history and free space. Below its disk reserve, the edge withholds QoS 1 acknowledgements. Devices must be able to retry. We paused publishing during the restart itself.</p>
+
+        <h2>Try the outage on one machine</h2>
+        <p>On Linux or WSL, use Bash and Docker Compose. The example runs the official Danube v0.22.0 image twice, as a standalone cloud broker and as an edge gateway. A third container runs the Mosquitto CLI. No SDK, external cloud account or published host port is required.</p>
+        <pre tabindex="0" aria-label="Run the Docker experiment"><code>git clone https://github.com/danube-messaging/danube-examples.git
+cd danube-examples/offline-first-mqtt
+bash run.sh</code></pre>
+        <p>Watch for <code>Cloud still has 3 readings</code> twice, then <code>Cloud caught up: 10 readings</code>. The final check verifies offsets 0–11 and prints <code>PASS</code> before cleanup. See <a href="https://danube-messaging.com/edge/overview/">Danube Edge</a> for the standalone commands and <a href="https://danube-messaging.com/edge/operations/">Running Edges</a> for disk sizing and device security.</p>
+        <p>Once the readings are in Danube, you can also <a href="/articles/streaming-to-iceberg/">export a topic to Iceberg and query it with DuckDB</a>. For typed telemetry columns, register a schema before the first export.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://github.com/danube-messaging/danube-examples/tree/main/offline-first-mqtt">Run the MQTT example ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/danube-messaging/danube/blob/v0.22.0/.github/workflows/edge-replication-e2e.yml">Edge integration tests ↗</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-line">
+      <span>&copy; 2026 Dev State &amp; DAL Design</span>
+      <a href="/games/">Games</a>
+      <a href="/articles/">Danube Articles</a>
+      <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Docs &#8599;</a>
+      <a href="/about/">About</a>
+      <a href="mailto:theelements-support@gmail.com">Game support</a>
+    </div>
+  </footer>
+</body>
+</html>
