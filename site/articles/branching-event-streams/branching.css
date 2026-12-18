@@ -1,0 +1,62 @@
+.story { max-width: 860px; padding-block: clamp(2rem,5vw,4rem) 6rem; }
+.story header,.copy { max-width: 736px; margin-inline: auto; }
+.series { color: var(--accent-strong); font-weight: 650; }
+.story h1 { margin: 1.2rem 0; line-height: 1.08; text-wrap: balance; }
+.story h2 { margin: 2.4rem 0 1rem; letter-spacing: -.03em; }
+.intro { font-size: clamp(1.1rem,2vw,1.3rem); }
+.story p { line-height: 1.7; }
+.copy p { margin-block: 1.1rem; font-size: 1.08rem; }
+.story figure { margin: 2rem auto; }
+.lab { border: 1px solid var(--border-strong); border-radius: 22px; background: var(--bg-elevated); box-shadow: var(--shadow-md); overflow: hidden; }
+.lab figcaption,.controls,.actions { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; padding: 1rem 5%; }
+.lab figcaption { justify-content: space-between; border-bottom: 1px solid var(--border); }
+.lab span,.storage figcaption { color: var(--muted); font-size: .9rem; }
+.story svg { width: 100%; display: block; font: 600 21px var(--font-mono); }
+#streams { background: radial-gradient(var(--border) 1px, transparent 1px) center / 18px 18px; }
+.live { color: var(--accent); }
+.fork { color: #b49bff; }
+html[data-theme="light"] .live { color: #0369a1; }
+html[data-theme="light"] .fork { color: #6940bf; }
+.story svg path,.story svg rect,#point { stroke: currentColor; stroke-width: 2.5; fill: none; }
+.story svg rect { fill: var(--bg-elevated); }
+.story svg text { fill: currentColor; }
+.story svg rect + text,.storage text { text-anchor: middle; dominant-baseline: central; }
+#point { stroke-dasharray: 4 5; }
+.controls { border-top: 1px solid var(--border); font-size: .95rem; }
+.controls input { min-width: 68px; flex: 1; accent-color: var(--indigo); height: 32px; cursor: pointer; }
+.controls output { color: var(--indigo); font-weight: bold; }
+.lab button { background: transparent; padding: .6rem 1rem; border: 1px solid currentColor; border-radius: 10px; font: 600 .95rem var(--font-sans); cursor: pointer; }
+.lab button:hover:enabled { background: var(--surface-hover); }
+.lab button:disabled { opacity: .48; cursor: default; }
+#reset { color: var(--text-secondary); border-color: var(--border-strong); }
+.actions { padding-top: 0; }
+.actions button { flex: 1; }
+#result { padding: .9rem 5%; background: var(--surface); font: .9rem/1.7 var(--font-mono); }
+.story [hidden] { display: none; }
+.story table { width: 100%; border-collapse: collapse; text-align: right; font-variant-numeric: tabular-nums; }
+.story caption { text-align: left; color: var(--muted); padding-block: .6rem; }
+.story th,.story td { padding: .65rem; border-bottom: 1px solid var(--border-strong); }
+.story th:first-child { text-align: left; }
+.story tbody tr:last-child { background: var(--success-soft); }
+.storage { max-width: 600px; text-align: center; }
+.story .btn-primary { background: var(--text); color: var(--bg); }
+@media (prefers-reduced-motion: no-preference) {
+  .new rect,.new text { animation: arrive .45s ease-out; }
+  #point { transform-box: fill-box; transform-origin: center; animation: turn 6s linear infinite; }
+  @keyframes turn { to { transform: rotate(360deg); } }
+  @keyframes arrive { from { opacity: 0; transform: translateX(-36px); } }
+}
+@media (max-width: 540px) {
+  .lab button { padding: .6rem .45rem; font-size: .86rem; }
+  .controls input { order: 3; flex-basis: 100%; }
+  .controls { justify-content: space-between; }
+  .story th,.story td { padding: .5rem .3rem; }
+  .story svg { font-size: 24px; }
+  .lab figcaption { gap: .25rem; }
+}
+.story header p + p { margin-top: .9rem; font-size: 1.08rem; }
+.copy a:not(.btn) { color: var(--accent-strong); text-decoration: underline; text-underline-offset: .18em; }
+.copy code { font: .9em var(--font-mono); }
+.copy p code { overflow-wrap: anywhere; background: var(--surface); padding: .08em .2em; border-radius: 4px; }
+.copy pre { padding: 1rem; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--bg-elevated); overflow-x: auto; line-height: 1.65; }
+@media (max-width: 540px) { .copy pre { padding: .7rem; font-size: .9rem; } }

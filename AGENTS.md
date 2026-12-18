@@ -25,3 +25,14 @@ Important guidelines and constraints for coding agents working in this repositor
 - Keep all internal links and asset references root-relative (`/games/`, `/assets/...`) so they work at any nesting depth.
 - Update `site/sitemap.xml` when adding or removing public pages.
 
+## Danube articles
+
+Write for engineers evaluating Danube for a real workload. Help readers see a capability in action, understand why it behaves that way and reproduce the result. Use [the branching article](site/articles/branching-event-streams/index.html) as a reference. Adapt the order, length and format to the problem.
+
+- Start with a concrete engineering question. Follow one recognizable order, job or sensor reading through the scenario so readers can trace cause and effect.
+- Prefer editable SVG diagrams. Use animation or a small vanilla JS interaction when changing a condition makes the behavior easier to understand. Label simulations clearly and keep the main takeaway readable with JavaScript disabled or reduced motion enabled.
+- Explain what the client requests, what the broker does and what the application must still handle. Include a relevant trade-off, limit or failure case that could change an adoption decision.
+- Give readers a short path to verify the claim. Show the key command or code fragment and the observable result. Link directly to the matching runnable directory in [danube-examples](https://github.com/danube-messaging/danube-examples). Keep complete programs, setup scripts and assertions there. Choose Go, Rust or Python for SDK examples. Avoid Java.
+- Keep installation, configuration reference and SDK tutorials in Danube Docs. Link to the [local setup guide](https://danube-messaging.com/getting-started/local/), [broker modes](https://danube-messaging.com/getting-started/broker-modes/) and relevant feature pages as needed.
+- Keep prose short and centered. The branching article uses a 736px desktop text column with wider diagrams. Check small screens, both themes, keyboard controls and code overflow.
+- Before publishing, run the companion example against Danube and compare its event IDs, outputs and behavior with the article and visuals. Report anything unverified. Check the articles index, sitemap and links. When publishing both repositories, push the example first so the link works when Dev State deploys.

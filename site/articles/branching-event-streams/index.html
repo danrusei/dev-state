@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What if you could Git branch your event stream? | Dev State</title>
+  <meta name="description" content="Replay a pricing bug on a Danube topic branch. Try the interactive timeline and compare independent writes in a runnable Go example." />
+  <link rel="canonical" href="https://dev-state.com/articles/branching-event-streams/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="What if you could Git branch your event stream? | Dev State" />
+  <meta property="og:description" content="Replay a pricing bug on a Danube topic branch. Try the interactive timeline and compare independent writes in a runnable Go example." />
+  <meta property="og:url" content="https://dev-state.com/articles/branching-event-streams/" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <script>try{if(localStorage.getItem("devstate-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <script src="/assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="/articles/branching-event-streams/branching.css" />
+  <script defer src="/articles/branching-event-streams/branching.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Dev State home">
+        <img src="/assets/img/favicon.svg" alt="" width="32" height="32" />
+        <span class="brand-text">
+          <span class="brand-name">Dev State</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="/games/">Games</a>
+        <a href="/articles/" aria-current="page">Danube Articles</a>
+        <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Docs <span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+        <a href="/about/">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+          <svg class="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg class="menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6l-12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="/games/">Games</a>
+        <a href="/articles/" aria-current="page">Danube Articles</a>
+        <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Docs &#8599;</a>
+        <a href="/about/">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container story">
+    <article>
+      <header>
+        <a class="series" href="/articles/">← Danube in Action</a>
+        <h1>What if you could Git branch your event stream?</h1>
+        <p class="intro">Order 103 should have cost $90. The customer paid $100. How do you replay the exact orders that led to the bug while the shop keeps taking new ones?</p>
+        <p>Danube can branch a reliable topic at a specific event. Your team gets a writable copy of the retained history up to that point. The checkout service keeps publishing to the original topic, and its consumers keep their place.</p>
+      </header>
+
+      <figure class="lab" aria-labelledby="lab-title">
+        <figcaption><strong id="lab-title">Branch the orders topic</strong><span>Interactive illustration</span></figcaption>
+        <svg id="streams" viewBox="0 0 640 230" role="img" aria-labelledby="stream-title stream-desc">
+          <title id="stream-title">Production and experiment order IDs</title>
+          <desc id="stream-desc">The experiment inherits orders 101 through 103. Orders 104 and 105 stay in production.</desc>
+          <g class="live">
+            <text x="22" y="29">Production</text>
+            <path d="M44 70H612m-9 -7 9 7-9 7"/>
+          </g>
+          <g class="fork">
+            <text x="22" y="211">Experiment</text>
+            <path id="split" d="M228 70C228 116 274 116 274 158H612m-9 -7 9 7-9 7"/>
+          </g>
+          <g class="live" id="orders"><g transform="translate(44 70)"><rect x="-28" y="-19" width="56" height="38" rx="10"/><text>101</text></g><g transform="translate(136 70)"><rect x="-28" y="-19" width="56" height="38" rx="10"/><text>102</text></g><g transform="translate(228 70)"><rect x="-28" y="-19" width="56" height="38" rx="10"/><text>103</text></g><g transform="translate(320 70)"><rect x="-28" y="-19" width="56" height="38" rx="10"/><text>104</text></g><g transform="translate(412 70)"><rect x="-28" y="-19" width="56" height="38" rx="10"/><text>105</text></g></g>
+          <g class="fork" id="extra"></g>
+          <circle class="fork" id="point" cx="228" cy="70" r="34"/>
+        </svg>
+        <div class="controls" hidden>
+          <label for="cut">Branch at offset <output id="offset" for="cut">2</output></label>
+          <input type="range" min="0" max="4" value="2" id="cut">
+          <button type="button" id="reset">Reset</button>
+        </div>
+        <div class="actions" hidden>
+          <button class="live" id="publish" type="button">+ Live order</button>
+          <button class="fork" id="test" type="button">+ Test order</button>
+        </div>
+        <p id="result" aria-live="polite">The experiment starts with orders 101, 102 and 103. Orders 104 and 105 stay on the live topic.</p>
+      </figure>
+
+      <div class="copy">
+        <p>The boxes show order IDs. The broker assigns each event a position in the topic, called an <strong>offset</strong>. Counting from zero, order 103 sits at offset 2. That boundary is inclusive, so the branch starts with orders 101, 102 and 103.</p>
+        <p class="instructions" hidden>Add a live order and a test order. Then move the slider back to offset 1. The illustration resets, and the experiment now ends just before the order that exposed the bug.</p>
+        <h2>One order exposes the bug</h2>
+        <p>The shop promised 10% off purchases of <strong>$100 or more</strong>. The checkout code applied the discount only above $100. Both versions agree on an $80 basket and a $120 basket. It takes a basket of exactly $100 to tell them apart.</p>
+        <p>The Go client opens a new subscription on <code>/default/replay</code> with <code>InitialPositionEarliest</code>. It reads each order once, applies both pricing rules in memory and acknowledges the message on that subscription. The comparison runs without calling checkout. A separate topic isolates the events, but your test code still needs to keep real payment and email integrations disabled.</p>
+        <table>
+          <caption>Replay through offset 2 · totals in USD</caption>
+          <thead><tr><th>Order</th><th>Basket</th><th>Original</th><th>Fixed</th></tr></thead>
+          <tbody>
+            <tr><th>101</th><td>$80</td><td>$80</td><td>$80</td></tr>
+            <tr><th>102</th><td>$120</td><td>$108</td><td>$108</td></tr>
+            <tr><th>103</th><td>$100</td><td>$100</td><td><strong>$90</strong></td></tr>
+          </tbody>
+        </table>
+        <p>Now add a synthetic $101 order to the experiment. You can check the price just above the threshold without introducing a fake sale into your live reporting. Meanwhile, checkout keeps accepting real orders.</p>
+        <h2>What happens on the broker?</h2>
+        <p>The CLI sends the broker a source topic, a new topic name and a cutoff. Danube builds the branch from stored events. The application never has to download the history and publish it again. How much data the broker copies depends on where those events live.</p>
+      </div>
+      <figure class="storage">
+        <svg viewBox="0 0 600 222" role="img" aria-labelledby="storage-title">
+          <title id="storage-title">Both topics reference the same cold segments and each has a separate local log.</title>
+          <g class="live"><path d="M190 111C280 111 240 50 326 50H360"/><rect x="360" y="20" width="222" height="60" rx="12"/><text x="471" y="51">Production log</text></g>
+          <g class="fork"><path d="M190 111C280 111 240 172 326 172H360"/><rect x="360" y="142" width="222" height="60" rx="12"/><text x="471" y="173">Branch log</text></g>
+          <g><rect x="18" y="62" width="180" height="98" rx="12"/><text x="108" y="94">Shared cold</text><text x="108" y="125">segments</text></g>
+        </svg>
+        <figcaption>With tiered storage, the two topics can reference the same historical segments.</figcaption>
+      </figure>
+      <div class="copy">
+        <p>Danube shares cold segments by reference and copies the selected part of the local write-ahead log (WAL). In this standalone example, all three inherited orders are local. Look for <code>copied_local_messages=3</code> in the command output.</p>
+        <p>If you only need to reread past events, a new subscription on the original topic may be enough. It will keep receiving live orders. Choose a branch when you need a fixed cutoff or want to inject test events. Once the comparison passes, deploy the pricing fix. There’s no merge step.</p>
+        <h2>Reproduce the fork locally</h2>
+        <p>One broker is enough. Follow the <a href="https://danube-messaging.com/getting-started/local/">local installation guide</a>, then run <code>danube up standalone</code> in a fresh directory. The same guide covers a three-node cluster. See <a href="https://danube-messaging.com/getting-started/broker-modes/">broker modes</a> for how standalone and cluster deployments differ.</p>
+        <p>In a second Bash terminal, use the default local endpoint with fresh topic names. To make the two histories easy to compare, send only the order IDs.</p>
+        <pre tabindex="0" aria-label="Bash commands to reproduce the branch"><code>danube topic create /default/orders --intent event_stream
+for id in 101 102 103 104 105; do
+  danube produce /default/orders -m "$id"
+done
+
+danube topic branch /default/orders /default/replay --at-offset 2
+
+danube produce /default/orders -m 106
+danube produce /default/replay -m 900
+danube topic peek /default/orders --start-offset 0 --count 10
+danube topic peek /default/replay --start-offset 0 --count 10</code></pre>
+        <p>Compare the payloads at offset 3. The original topic has order <strong>104</strong>. The branch has test order <strong>900</strong>. Both follow the same first three orders.</p>
+        <pre aria-label="Expected order IDs"><code>orders   101 102 103 104 105 106
+replay   101 102 103 900</code></pre>
+        <p>To check the discount too, run the Go example. It starts its own temporary broker, sends the full orders with prices and verifies that only order 103 changes.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://github.com/danube-messaging/danube-examples/tree/main/branching-event-streams">Run the Go example ↗</a>
+          <a class="btn btn-secondary" href="https://danube-messaging.com/concepts/persistence/#branch-a-topic">Branching docs ↗</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-line">
+      <span>&copy; 2026 Dev State &amp; DAL Design</span>
+      <a href="/games/">Games</a>
+      <a href="/articles/">Danube Articles</a>
+      <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Docs &#8599;</a>
+      <a href="/about/">About</a>
+      <a href="mailto:theelements-support@gmail.com">Game support</a>
+    </div>
+  </footer>
+</body>
+</html>
