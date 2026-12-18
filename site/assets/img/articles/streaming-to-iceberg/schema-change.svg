@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 224" font-family="system-ui,sans-serif" text-anchor="middle" font-size="22">
+  <title>Backward compatibility with the first two orders</title>
+  <rect width="680" height="224" fill="#101a2b"/>
+  <path d="M239 112H283V62H342M283 112V162H342" fill="none" stroke="#7793ae" stroke-width="3"/>
+  <rect x="20" y="60" width="220" height="104" rx="14" fill="#192b42" stroke="#55c8fa"/>
+  <text x="130" y="102" fill="#60d4ff">Version 1</text>
+  <text x="130" y="135" fill="white">id, item, qty</text>
+  <rect x="340" y="19" width="320" height="86" rx="14" fill="#352334" stroke="#f59b98"/>
+  <text x="500" y="54" fill="white">Require country</text>
+  <text x="500" y="83" fill="#ffb5ad">Fails backward check</text>
+  <rect x="340" y="119" width="320" height="86" rx="14" fill="#133736" stroke="#4de2c0"/>
+  <text x="500" y="154" fill="white">Optional country</text>
+  <text x="500" y="183" fill="#71edd1">Passes · version 2</text>
+</svg>

@@ -1429,3 +1429,5 @@ html[data-theme="light"] .theme-icon-moon {
   }
 }
 
+
+.articles .status-panel + .status-panel { margin-top: 1.5rem; }

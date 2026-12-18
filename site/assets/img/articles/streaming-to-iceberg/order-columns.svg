@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 196" font-family="system-ui,sans-serif" text-anchor="middle">
+  <title>Order 1042 as typed columns</title>
+  <rect width="680" height="196" fill="#101a2b"/>
+  <text x="340" y="35" fill="#a5bbd5" font-size="21">orders-value · version 1</text>
+  <g transform="translate(123 55)">
+    <rect x="-100" width="200" height="120" rx="14" fill="#192b42" stroke="#335675"/>
+    <text y="31" font-size="23" fill="#60d4ff">id</text>
+    <text y="68" font-size="26" fill="#fff" font-weight="600">1042</text>
+    <text y="101" font-size="20" fill="#b9c9de" font-family="monospace">BIGINT</text>
+  </g>
+<g transform="translate(340 55)">
+    <rect x="-100" width="200" height="120" rx="14" fill="#192b42" stroke="#335675"/>
+    <text y="31" font-size="23" fill="#60d4ff">item</text>
+    <text y="68" font-size="26" fill="#fff" font-weight="600">keyboard</text>
+    <text y="101" font-size="20" fill="#b9c9de" font-family="monospace">VARCHAR</text>
+  </g>
+<g transform="translate(557 55)">
+    <rect x="-100" width="200" height="120" rx="14" fill="#192b42" stroke="#335675"/>
+    <text y="31" font-size="23" fill="#60d4ff">qty</text>
+    <text y="68" font-size="26" fill="#fff" font-weight="600">2</text>
+    <text y="101" font-size="20" fill="#b9c9de" font-family="monospace">BIGINT</text>
+  </g>
+</svg>

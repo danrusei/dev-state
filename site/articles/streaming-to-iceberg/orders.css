@@ -1,0 +1,51 @@
+.lake { max-width: 860px; padding-block: clamp(2rem,5vw,4rem) 6rem; }
+.prose { max-width: 736px; margin-inline: auto; }
+.series { font-weight: 650; }
+.lake h1 { margin: 1.2rem 0; line-height: 1.09; text-wrap: balance; }
+.lake h2 { margin: 2.4rem 0 1rem; letter-spacing: -.03em; text-wrap: balance; }
+.lake p { margin-block: 1.1rem; font-size: 1.08rem; line-height: 1.7; }
+.lake .intro { font-size: clamp(1.1rem,2vw,1.3rem); }
+.lake a:not(.btn) { color: var(--accent-strong); text-decoration: underline; text-underline-offset: .18em; }
+.lake .btn-primary { color: var(--bg); background: var(--text); }
+.lake code { font: .9em var(--font-mono); }
+.lake p code { overflow-wrap: anywhere; background: var(--surface); padding: .08em .2em; border-radius: 4px; }
+.lake pre { padding: 1rem; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--bg-elevated); overflow-x: auto; line-height: 1.65; }
+.lake table { width: 100%; text-align: left; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.lake th,.lake td { padding: .6rem .8rem; border-bottom: 1px solid var(--border-strong); }
+.lake th { background: var(--surface); }
+.lake td i,.lake caption,.prose figcaption,.journey span { color: var(--muted); font-size: .92rem; }
+.lake caption { text-align: left; padding-block: .6rem; }
+.lake figure { margin: 1.8rem auto; }
+.prose img { width: 100%; height: auto; border-radius: 16px; }
+.prose figcaption { margin-top: .55rem; text-align: center; }
+.journey { border: 1px solid var(--border-strong); background: var(--bg-elevated); border-radius: 20px; box-shadow: var(--shadow-md); overflow: hidden; }
+.journey figcaption,.tools { display: flex; flex-wrap: wrap; align-items: center; padding: 1rem 4%; gap: .6rem; }
+.journey figcaption { justify-content: space-between; border-bottom: 1px solid var(--border); }
+.journey svg { width: 100%; display: block; font: 600 21px var(--font-sans); }
+.stage rect { fill: var(--surface); stroke: var(--border-strong); stroke-width: 2; }
+.stage text { fill: var(--text); text-anchor: middle; }
+.stage text + text { fill: var(--text-secondary); font-size: 19px; }
+.lane { fill: var(--muted); font-size: 17px; }
+.s2 rect { stroke: var(--success); }
+.s5 rect { stroke: var(--indigo); }
+.current rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 4; }
+.tools { border-top: 1px solid var(--border); }
+.tools button { background: var(--surface); color: var(--text); font: 600 .95rem var(--font-sans); border: 1px solid var(--border-strong); border-radius: 10px; padding: .65rem 1rem; cursor: pointer; }
+.tools button:hover { border-color: var(--accent); }
+.tools button:disabled { opacity: .5; cursor: default; }
+#play { background: var(--text); color: var(--bg); }
+#counter { margin-left: auto; font-family: var(--font-mono); }
+#explain { padding: 1rem 4%; background: var(--surface); margin: 0; min-height: 5.5rem; font-size: 1rem; }
+@media (prefers-reduced-motion:no-preference) {
+  .stage rect { transition: fill .35s,stroke .35s; }
+  .current rect { animation: pulse .7s ease-out; }
+  @keyframes pulse { from { stroke-width: 9; } }
+}
+@media (max-width:540px) {
+  .tools button { padding: .6rem .45rem; font-size: .85rem; }
+  .tools { gap: .35rem; }
+  .lake td,.lake th { padding: .55rem .25rem; font-size: .93rem; }
+  .lake pre { padding: .7rem; font-size: .92rem; }
+  #explain { min-height: 8.6rem; }
+  .lane { font-size: 20px; }
+}
