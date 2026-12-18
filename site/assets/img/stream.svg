@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="wave">
+      <stop stop-color="#736fff"/><stop offset=".55" stop-color="#5aafff"/><stop offset="1" stop-color="#61fff3"/>
+    </linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="15" cy="15" r="1" fill="#9ebaff" opacity=".28"/>
+    </pattern>
+    <path id="line" d="M-20 247C180 252 170 473 400 342S530 210 640 219"/>
+    <g id="band">
+      <use href="#line"/><use href="#line" y="7"/><use href="#line" y="14"/><use href="#line" y="21"/>
+    </g>
+  </defs>
+  <rect width="600" height="560" fill="url(#grid)"/>
+  <g stroke="url(#wave)" fill="none" stroke-width="1.6">
+    <use href="#band"/><use href="#band" y="28" opacity=".7"/><use href="#band" y="56" opacity=".45"/><use href="#band" y="84" opacity=".2"/>
+  </g>
+  <g fill="#c6ffff">
+    <circle cx="400" cy="342" r="6"/><circle cx="400" cy="342" r="15" opacity=".2"/>
+    <circle cx="119" cy="315" r="5"/><circle cx="119" cy="315" r="14" opacity=".2"/>
+    <circle cx="510" cy="290" r="4"/>
+  </g>
+</svg>

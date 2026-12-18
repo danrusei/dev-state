@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#fff0ca"/><stop offset="1" stop-color="#ffab70"/>
+    </linearGradient>
+    <path id="pine" d="M0 0l-14 40h8l-14 27h40L6 40h8Z"/>
+  </defs>
+  <rect width="600" height="560" fill="url(#sky)"/>
+  <circle cx="466" cy="301" r="63" fill="#fff3c8"/>
+  <path fill="#fff6da" d="M0 245h133q-6-18-32-14-12-47-58-20Q26 181 0 190ZM600 130h-115q8-14 29-11 5-32 40-21 26-35 46-19Z"/>
+  <path fill="#f99062" d="M0 292Q95 252 238 349T600 232V560H0Z"/>
+  <path fill="#de6155" d="M0 416Q220 308 368 349T600 282V560H0Z"/>
+  <g fill="#983f56">
+    <path d="M0 297Q253 480 600 335V560H0Z"/>
+    <use href="#pine" x="48" y="270"/><use href="#pine" x="90" y="303"/><use href="#pine" x="552" y="292"/>
+  </g>
+  <g fill="#312545">
+    <path d="M0 367Q190 466 375 415T600 362V560H0Z"/>
+    <use href="#pine" transform="translate(572 242) scale(2)"/><use href="#pine" x="526" y="319"/><use href="#pine" transform="translate(12 287) scale(1.5)"/>
+  </g>
+</svg>

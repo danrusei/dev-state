@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="46 24 388 216">
+  <title>DAL Design</title>
+
+  <g fill="#24203c" fill-rule="evenodd">
+    <path d="M66 40H112a54 54 0 0 1 0 108H66Z M100 71v46h12a23 23 0 0 0 0-46Z"/>
+    <path d="M177 148l45-108h36l45 108h-37l-6-16h-40l-6 16Z M229 107h22l-11-31Z"/>
+    <path d="M320 40h35v77h60v31h-95Z"/>
+    <path fill="#ed6044" d="M395 40q3 26 27 29-24 3-27 29-3-26-27-29 24-3 27-29"/>
+  </g>
+
+  <text x="245" y="211" font-family="Arial,sans-serif" font-weight="700" font-size="46" letter-spacing="10" text-anchor="middle" fill="#24203c">Design</text>
+</svg>

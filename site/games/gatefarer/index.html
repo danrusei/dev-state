@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gatefarer: Cosmic Trade | Dal Design | Dev State</title>
-  <meta name="description" content="Gatefarer: Cosmic Trade by Dal Design. Turn-based space exploration and trading across real star systems and NASA exoplanets, played offline with no ads." />
+  <title>Gatefarer: Cosmic Trade | DAL Design | Dev State</title>
+  <meta name="description" content="Gatefarer: Cosmic Trade by DAL Design. Turn-based space exploration and trading across real star systems and NASA exoplanets, played offline with no ads." />
   <link rel="canonical" href="https://dev-state.com/games/gatefarer/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Gatefarer: Cosmic Trade | Dal Design" />
+  <meta property="og:title" content="Gatefarer: Cosmic Trade | DAL Design" />
   <meta property="og:description" content="Trade, mine and lead your crew across real star systems to the galaxy's heart. Coming soon to Android." />
   <meta property="og:url" content="https://dev-state.com/games/gatefarer/" />
   <meta property="og:image" content="https://dev-state.com/assets/img/games/gatefarer/feature_graphic.png" />
@@ -25,15 +25,14 @@
         <img src="/assets/img/favicon.svg" alt="" width="32" height="32" />
         <span class="brand-text">
           <span class="brand-name">Dev State</span>
-          <span class="brand-sub">Dal Design &amp; Systems</span>
         </span>
       </a>
 
       <nav class="nav-desktop" aria-label="Primary">
         <a href="/games/" aria-current="page">Games</a>
-        <a href="/articles/">Articles</a>
-        <a href="/about/">About</a>
+        <a href="/articles/">Danube Articles</a>
         <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Docs <span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+        <a href="/about/">About</a>
       </nav>
 
       <div class="header-actions">
@@ -59,9 +58,9 @@
     <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
       <div class="container mobile-nav-inner">
         <a href="/games/" aria-current="page">Games</a>
-        <a href="/articles/">Articles</a>
+        <a href="/articles/">Danube Articles</a>
+        <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Docs &#8599;</a>
         <a href="/about/">About</a>
-        <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Messaging Docs &#8599;</a>
       </div>
     </nav>
   </header>
@@ -101,7 +100,7 @@
                 Privacy Policy
               </a>
               <a class="btn btn-secondary" href="/games/">
-                All Dal Design Games
+                All DAL Design Games
               </a>
             </div>
           </div>
@@ -121,11 +120,14 @@
           <div class="section-title-group">
             <span class="section-eyebrow section-eyebrow-studio">Screenshots</span>
             <h2 id="gallery-heading">Chart the Milky Way</h2>
-            <p class="section-sub">Click any screenshot to view it full screen.</p>
+          </div>
+          <div class="gallery-controls" hidden>
+            <button type="button" class="icon-btn" aria-label="Previous screenshots" aria-controls="screenshots" data-back>&#8592;</button>
+            <button type="button" class="icon-btn" aria-label="Next screenshots" aria-controls="screenshots" data-forward>&#8594;</button>
           </div>
         </div>
 
-        <div class="gallery-grid">
+        <div class="gallery-track" id="screenshots" role="group" aria-labelledby="gallery-heading">
           <figure class="gallery-item">
             <button type="button" class="gallery-trigger" data-lightbox-group="gatefarer" data-full="/assets/img/games/gatefarer/screenshot_1.png" data-caption="Journey Map: chart a course across 8 regions of the Milky Way">
               <img src="/assets/img/games/gatefarer/screenshot_1.png" alt="Gatefarer welcome screen and Milky Way journey map" loading="lazy" />
@@ -173,71 +175,70 @@
 
     <hr class="section-divider" />
 
-    <section class="section" aria-labelledby="features-heading">
+    <section class="section overview" aria-labelledby="features-heading">
       <div class="container">
         <div class="section-header">
           <div class="section-title-group">
             <span class="section-eyebrow section-eyebrow-studio">Game Overview</span>
-            <h2 id="features-heading">A Thinking Player's Space Journey</h2>
+            <h2 id="features-heading">Trade, scan and explore</h2>
             <p class="section-sub">
-              Captain the Gatefarer from Earth to the heart of the Milky Way. Turn-based, no timers, saves after every action.
+              Captain the Gatefarer from Earth to the heart of the Milky Way. Take each turn at your own pace. The game saves after every action.
             </p>
           </div>
         </div>
 
-        <div class="feature-grid">
-          <article class="feature-card">
-            <h3>Seeded Trade Chains</h3>
+        <div class="topics">
+          <details open>
+            <summary>Seeded Trade Chains</summary>
             <p>
               Each level is a puzzle of deals spread across a star system. A colonist needs Glow Spores, a jungle world
               grows them, and an ancient AI will only talk once you bring the right parts. Plan fuel and cargo, link worlds
               into a network, and craft the ship module that opens the next gate.
             </p>
-          </article>
+          </details>
 
-          <article class="feature-card">
-            <h3>Hex-Based Surface Scanning</h3>
+          <details>
+            <summary>Hex-Based Surface Scanning</summary>
             <p>
               Send an away team down to mining worlds, ice worlds, jungle worlds, and ancient ruins. The surface is a hex
               map solved by deduction: read the scanner's signs to find deposits and relics, watch your oxygen, and open
               hidden sites with the right officer.
             </p>
-          </article>
+          </details>
 
-          <article class="feature-card">
-            <h3>Crew of Six Officers</h3>
+          <details>
+            <summary>Crew of Six Officers</summary>
             <p>
               Science, Engineering, Diplomacy, Security, Medical, and Flight: each officer brings a skill that changes how
               a landing plays, whether facing toxic spores, wild creatures, ice storms, or sentry drones.
             </p>
-          </article>
+          </details>
 
-          <article class="feature-card">
-            <h3>Real Stars &amp; Exoplanets</h3>
+          <details>
+            <summary>Real Stars &amp; Exoplanets</summary>
             <p>
               Fly past real worlds including Proxima Centauri, Barnard's Star, Kepler-20, and Kepler-37. Every planet
               includes an About card with real facts from the NASA Exoplanet Archive: discovery year, distance, orbital
               period, and temperature.
             </p>
-          </article>
-        </div>
-
-        <div class="feature-card" style="margin-top: 1.25rem;">
-          <h3>40 Levels Across 8 Galactic Regions</h3>
-          <p>
-            Play through the Solar System and Solar Neighbourhood (Levels 1–9 are free to play, with gentle rescue mechanics),
-            then unlock all 40 levels with one optional Full Game purchase (no ads, no accounts, and nothing else to buy).
-          </p>
-          <div class="world-list" aria-label="Galactic regions in Gatefarer">
-            <span class="world-pill">Solar System</span>
-            <span class="world-pill">Solar Neighbourhood</span>
-            <span class="world-pill">Local Bubble</span>
-            <span class="world-pill">Orion Spur</span>
-            <span class="world-pill">Kepler Field</span>
-            <span class="world-pill">Far Orion Arm</span>
-            <span class="world-pill">Galactic Bulge</span>
-            <span class="world-pill">Galactic Core</span>
-          </div>
+          </details>
+          <details>
+            <summary>40 Levels Across 8 Galactic Regions</summary>
+            <p>
+              Play through the Solar System and Solar Neighbourhood (Levels 1–9 are free to play, with gentle rescue mechanics),
+              then unlock all 40 levels with one optional Full Game purchase (no ads, no accounts, and nothing else to buy).
+            </p>
+            <div class="world-list" aria-label="Galactic regions in Gatefarer">
+              <span class="world-pill">Solar System</span>
+              <span class="world-pill">Solar Neighbourhood</span>
+              <span class="world-pill">Local Bubble</span>
+              <span class="world-pill">Orion Spur</span>
+              <span class="world-pill">Kepler Field</span>
+              <span class="world-pill">Far Orion Arm</span>
+              <span class="world-pill">Galactic Bulge</span>
+              <span class="world-pill">Galactic Core</span>
+            </div>
+          </details>
         </div>
 
         <div class="legal-card" style="margin-top: 2rem;">
@@ -270,51 +271,13 @@
   </div>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="brand" href="/">
-            <img src="/assets/img/favicon.svg" alt="" width="28" height="28" />
-            <span class="brand-name">Dev State</span>
-          </a>
-          <p class="footer-desc">
-            Home of <strong>Dal Design</strong> indie games and engineering notes on <strong>Danube Messaging</strong> and distributed systems.
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h3>Dev State</h3>
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/articles/">Articles</a></li>
-            <li><a href="/about/">About</a></li>
-            <li><a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Messaging &#8599;</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3>Dal Design</h3>
-          <ul>
-            <li><a href="/games/">Studio &amp; Games</a></li>
-            <li><a href="/games/the-elements/">The Elements: Spirit Quest</a></li>
-            <li><a href="/games/gatefarer/">Gatefarer: Cosmic Trade</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3>Legal &amp; Support</h3>
-          <ul>
-            <li><a href="/the-elements-public/privacy-policy/">The Elements Privacy Policy</a></li>
-            <li><a href="/the-elements-public/gatefarer/privacy-policy/">Gatefarer Privacy Policy</a></li>
-            <li><a href="mailto:theelements-support@gmail.com">Dal Design Game Support</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>&copy; 2026 Dev State &amp; Dal Design. Built with clean HTML, CSS &amp; JS.</span>
-        <span>Hosted on Cloudflare Workers</span>
-      </div>
+    <div class="container footer-line">
+      <span>&copy; 2026 Dev State &amp; DAL Design</span>
+      <a href="/games/">Games</a>
+      <a href="/articles/">Danube Articles</a>
+      <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Docs &#8599;</a>
+      <a href="/about/">About</a>
+      <a href="mailto:theelements-support@gmail.com">Game support</a>
     </div>
   </footer>
 </body>

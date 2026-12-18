@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400">
+  <title>DAL Design | Studio team</title>
+  <rect width="480" height="400" rx="32" fill="#ffdfaa"/>
+  <g fill="#24203c" fill-rule="evenodd">
+    <path d="M66 40H112a54 54 0 0 1 0 108H66Z M100 71v46h12a23 23 0 0 0 0-46Z"/>
+    <path d="M177 148l45-108h36l45 108h-37l-6-16h-40l-6 16Z M229 107h22l-11-31Z"/>
+    <path d="M320 40h35v77h60v31h-95Z"/>
+    <path fill="#ed6044" d="M395 40q3 26 27 29-24 3-27 29-3-26-27-29 24-3 27-29"/>
+  </g>
+  <defs>
+    <g id="face">
+      <path fill="#ef9567" d="M-12 26h24v22a12 12 0 0 1-24 0Z"/>
+      <g fill="#ffb787">
+        <circle cx="-33" cy="4" r="8"/>
+        <circle cx="33" cy="4" r="8"/>
+        <rect x="-35" y="-35" width="70" height="74" rx="33"/>
+      </g>
+      <path d="M-15 0v4M15 0v4" stroke="#262039" stroke-width="6" stroke-linecap="round"/>
+      <path d="M-24 13h5m38 0h5" stroke="#f78b73" stroke-width="6" stroke-linecap="round"/>
+      <path d="M-7 21q7 8 14 0" fill="none" stroke="#59283b" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <g transform="translate(114 222)">
+    <path fill="#343459" d="M-57 86q2-41 57-41t57 41Z"/>
+    <path fill="#6263aa" d="M-20 47q20 43 40 0Z"/>
+    <use href="#face"/>
+    <path fill="#302236" d="M-35 2q-8-17-4-32l-7-2Q-22-60 7-51q38 5 28 53l-8-23q-21 7-48-2Z"/>
+    <path fill="#55394a" d="M-31-34q25-21 49-9-24-2-49 9"/>
+    <path d="M-22-9q6-3 13 0m18 0q7-3 13 0" stroke="#302236" stroke-linecap="round" stroke-width="4"/>
+  </g>
+
+  <g transform="translate(240 224)">
+    <path fill="#783942" d="M-54 57C-37 33-64-48-9-49Q38-61 45-7q1 51 10 64-14 16-55 14t-54-14"/>
+    <path fill="#ec6049" d="M-55 84q1-39 55-39t55 39Z"/>
+    <use href="#face"/>
+    <path fill="#934835" d="M-37 2q-9-48 24-49 40-16 51 31L36 2Q5-5-13-29-24-7-37 2"/>
+    <path fill="#c56c42" d="M-10-40q28-6 39 25-16-21-39-25"/>
+    <g fill="#be9bff">
+      <circle cx="-36" cy="15" r="5"/>
+      <circle cx="36" cy="15" r="5"/>
+    </g>
+  </g>
+
+  <g transform="translate(367 239) scale(.86)">
+    <path fill="#d88832" d="M-56 80q1-35 56-35t56 35Z"/>
+    <path fill="#ffca48" d="M-38 80l11-32q27-7 54 0l11 32Z"/>
+    <use href="#face"/>
+    <path fill="#57303b" d="M-35 1Q-53-44-9-48l11-7-1 6Q49-46 35 1l-5-14-29 1-5-8-1 9-24-2Z"/>
+    <g fill="none" stroke="#24203c" stroke-width="4">
+      <rect x="-34" y="-7" width="30" height="25" rx="10"/>
+      <rect x="4" y="-7" width="30" height="25" rx="10"/>
+      <path d="M-4 0q4-3 8 0"/>
+    </g>
+  </g>
+  <text x="245" y="365" font-family="Arial,sans-serif" font-weight="700" font-size="46" letter-spacing="10" text-anchor="middle" fill="#24203c">Design</text>
+</svg>

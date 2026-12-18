@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Elements: Spirit Quest | Dal Design | Dev State</title>
-  <meta name="description" content="The Elements: Spirit Quest by Dal Design. A kids' adventure game (ages 6–12) to calm grumpy critters, mix 16 magic Elements, and explore 8 worlds offline with no ads." />
+  <title>The Elements: Spirit Quest | DAL Design | Dev State</title>
+  <meta name="description" content="The Elements: Spirit Quest by DAL Design. A kids' adventure game (ages 6–12) to calm grumpy critters, mix 16 magic Elements, and explore 8 worlds offline with no ads." />
   <link rel="canonical" href="https://dev-state.com/games/the-elements/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="The Elements: Spirit Quest | Dal Design" />
+  <meta property="og:title" content="The Elements: Spirit Quest | DAL Design" />
   <meta property="og:description" content="A kids' adventure: calm grumpy critters, mix magic Elements, explore 8 worlds! No ads, offline play, zero data collected." />
   <meta property="og:url" content="https://dev-state.com/games/the-elements/" />
   <meta property="og:image" content="https://dev-state.com/assets/img/games/the-elements/feature_graphic.png" />
@@ -25,15 +25,14 @@
         <img src="/assets/img/favicon.svg" alt="" width="32" height="32" />
         <span class="brand-text">
           <span class="brand-name">Dev State</span>
-          <span class="brand-sub">Dal Design &amp; Systems</span>
         </span>
       </a>
 
       <nav class="nav-desktop" aria-label="Primary">
         <a href="/games/" aria-current="page">Games</a>
-        <a href="/articles/">Articles</a>
-        <a href="/about/">About</a>
+        <a href="/articles/">Danube Articles</a>
         <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Docs <span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+        <a href="/about/">About</a>
       </nav>
 
       <div class="header-actions">
@@ -59,9 +58,9 @@
     <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
       <div class="container mobile-nav-inner">
         <a href="/games/" aria-current="page">Games</a>
-        <a href="/articles/">Articles</a>
+        <a href="/articles/">Danube Articles</a>
+        <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Docs &#8599;</a>
         <a href="/about/">About</a>
-        <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Messaging Docs &#8599;</a>
       </div>
     </nav>
   </header>
@@ -121,11 +120,14 @@
           <div class="section-title-group">
             <span class="section-eyebrow section-eyebrow-studio">Screenshots</span>
             <h2 id="gallery-heading">Inside the 8 Magical Worlds</h2>
-            <p class="section-sub">Click any screenshot to view it full screen.</p>
+          </div>
+          <div class="gallery-controls" hidden>
+            <button type="button" class="icon-btn" aria-label="Previous screenshots" aria-controls="screenshots" data-back>&#8592;</button>
+            <button type="button" class="icon-btn" aria-label="Next screenshots" aria-controls="screenshots" data-forward>&#8594;</button>
           </div>
         </div>
 
-        <div class="gallery-grid">
+        <div class="gallery-track" id="screenshots" role="group" aria-labelledby="gallery-heading">
           <figure class="gallery-item">
             <button type="button" class="gallery-trigger" data-lightbox-group="the-elements" data-full="/assets/img/games/the-elements/screenshot_1.png" data-caption="Whispering Meadow: calm grumpy critters alongside your fox pet">
               <img src="/assets/img/games/the-elements/screenshot_1.png" alt="Gameplay in Whispering Meadow showing Blaze the fire spirit and a fox pet" loading="lazy" />
@@ -173,21 +175,21 @@
 
     <hr class="section-divider" />
 
-    <section class="section" aria-labelledby="features-heading">
+    <section class="section overview" aria-labelledby="features-heading">
       <div class="container">
         <div class="section-header">
           <div class="section-title-group">
             <span class="section-eyebrow section-eyebrow-studio">Game Overview</span>
             <h2 id="features-heading">Gentle Action, Real Science</h2>
             <p class="section-sub">
-              Your spell powers never hurt critters: every creature you win against is calmed and becomes a friend with hearts and a big smile.
+              Your spells calm grumpy critters. Each one you help becomes a friend.
             </p>
           </div>
         </div>
 
-        <div class="feature-grid">
-          <article class="feature-card">
-            <h3>8 Worlds, 40 Levels</h3>
+        <div class="topics">
+          <details open>
+            <summary>8 Worlds, 40 Levels</summary>
             <p>
               Every world plays its own way, from hopping over rivers and riding clouds to diving coral reefs, dodging
               snowballs, swinging across machine canals, and warping between moons. Each world ends with a guardian to calm and a treasure chest.
@@ -202,36 +204,36 @@
               <span class="world-pill">Clockwork City</span>
               <span class="world-pill">Cosmic Rift</span>
             </div>
-          </article>
+          </details>
 
-          <article class="feature-card">
-            <h3>16 Element Spirits &amp; Real Science</h3>
+          <details>
+            <summary>16 Element Spirits &amp; Real Science</summary>
             <p>
               Start with Fire, Water, Earth, and Air, then discover 6 Classic Mixes (Steam, Mud, Ice, Lightning, Lava, Sand)
               and 6 real elements from the periodic table (Carbon, Iron, Oxygen, Helium, Calcium, Gold). Every new Element
               shows how it is made (like Fire + Water = Steam, or Oxygen hiding in Air and Water). Upgrade spells to Level 3!
             </p>
-          </article>
+          </details>
 
-          <article class="feature-card">
-            <h3>Arena &amp; Special Adventures</h3>
+          <details>
+            <summary>Arena &amp; Special Adventures</summary>
             <p>
               Jump into quick modes next to Adventures: carry crystals to a bubbling cauldron in <strong>Crystal Run</strong>
               to fill the 13-recipe Recipe Map (including formulas like O + O + O = Ozone), take on 10 waves in
               <strong>Frenzy Waves</strong> across 3 stadiums with Boost Cards and Endless mode, or play seasonal story
               adventures like <strong>Twinkle North</strong>.
             </p>
-          </article>
+          </details>
 
-          <article class="feature-card">
-            <h3>Made for Kids &amp; Parents</h3>
+          <details>
+            <summary>Made for Kids &amp; Parents</summary>
             <p>
               Simple touch controls with auto-aim and beginner auto-shoot, hiding in tall grass and clouds to heal, and
               coins earned purely by playing to unlock skins, hats, and pets in the Shop. Worlds 1 &amp; 2, Potion Meadow
               Mixes, Outback Stadium, and the first level of each Special Adventure are free, with one optional Full Game
               unlock protected by a grown-up check.
             </p>
-          </article>
+          </details>
         </div>
 
         <div class="legal-card" style="margin-top: 2rem;">
@@ -264,51 +266,13 @@
   </div>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="brand" href="/">
-            <img src="/assets/img/favicon.svg" alt="" width="28" height="28" />
-            <span class="brand-name">Dev State</span>
-          </a>
-          <p class="footer-desc">
-            Home of <strong>Dal Design</strong> indie games and engineering notes on <strong>Danube Messaging</strong> and distributed systems.
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h3>Dev State</h3>
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/articles/">Articles</a></li>
-            <li><a href="/about/">About</a></li>
-            <li><a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Messaging &#8599;</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3>Dal Design</h3>
-          <ul>
-            <li><a href="/games/">Studio &amp; Games</a></li>
-            <li><a href="/games/the-elements/">The Elements: Spirit Quest</a></li>
-            <li><a href="/games/gatefarer/">Gatefarer: Cosmic Trade</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3>Legal &amp; Support</h3>
-          <ul>
-            <li><a href="/the-elements-public/privacy-policy/">The Elements Privacy Policy</a></li>
-            <li><a href="/the-elements-public/gatefarer/privacy-policy/">Gatefarer Privacy Policy</a></li>
-            <li><a href="mailto:theelements-support@gmail.com">Dal Design Game Support</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>&copy; 2026 Dev State &amp; Dal Design. Built with clean HTML, CSS &amp; JS.</span>
-        <span>Hosted on Cloudflare Workers</span>
-      </div>
+    <div class="container footer-line">
+      <span>&copy; 2026 Dev State &amp; DAL Design</span>
+      <a href="/games/">Games</a>
+      <a href="/articles/">Danube Articles</a>
+      <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Docs &#8599;</a>
+      <a href="/about/">About</a>
+      <a href="mailto:theelements-support@gmail.com">Game support</a>
     </div>
   </footer>
 </body>
