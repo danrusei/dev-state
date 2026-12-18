@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 294" font-family="system-ui,sans-serif" text-anchor="middle" font-size="23">
+  <title>Checkpoint and shared result</title>
+  <rect width="700" height="294" fill="#101a2b"/>
+  <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#9ab2cf"/></marker></defs>
+  <g stroke="#9ab2cf" stroke-width="3" fill="none" marker-end="url(#tip)">
+    <path d="M93 107V64H192"/><path d="M508 64H607V107"/>
+    <path d="M93 187V230H192"/><path d="M508 230H607V187"/>
+  </g>
+  <rect x="18" y="107" width="150" height="80" rx="14" fill="#1b3045" stroke="#77cffe"/>
+  <rect x="532" y="107" width="150" height="80" rx="14" fill="#183839" stroke="#43d0ac"/>
+  <rect x="192" y="18" width="316" height="92" rx="14" fill="#282745" stroke="#b09bff"/>
+  <rect x="192" y="184" width="316" height="92" rx="14" fill="#1b3045" stroke="#77cffe"/>
+  <g fill="#fff" font-weight="600">
+    <text x="93" y="155">Worker A</text><text x="607" y="155">Worker B</text>
+    <text x="350" y="55">Danube checkpoint</text><text x="350" y="221">Shared results</text>
+  </g>
+  <text x="350" y="88" fill="#d2c5ff">Through 73 · brief-42</text>
+  <text x="350" y="254" fill="#86d5f9">1.json to 73.json</text>
+  <g fill="#cbd5e1" font-size="21">
+    <text x="93" y="46">2 · Report</text><text x="607" y="46">3 · Redeliver</text>
+    <text x="93" y="265">1 · Save</text><text x="607" y="265">4 · Read</text>
+  </g>
+</svg>

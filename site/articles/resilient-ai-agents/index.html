@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your AI agent analyzed 73 documents. Then it crashed. | Dev State</title>
+  <meta name="description" content="Crash a Python worker after 73 of 100 documents. Compare 173 analyses with 100 when Danube redelivers the task with a checkpoint." />
+  <link rel="canonical" href="https://dev-state.com/articles/resilient-ai-agents/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Your AI agent analyzed 73 documents. Then it crashed. | Dev State" />
+  <meta property="og:description" content="Crash a Python worker after 73 of 100 documents. Compare 173 analyses with 100 when Danube redelivers the task with a checkpoint." />
+  <meta property="og:url" content="https://dev-state.com/articles/resilient-ai-agents/" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <script>try{if(localStorage.getItem("devstate-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <script src="/assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="/articles/resilient-ai-agents/recovery.css" />
+  <script defer src="/articles/resilient-ai-agents/recovery.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Dev State home">
+        <img src="/assets/img/favicon.svg" alt="" width="32" height="32" />
+        <span class="brand-text">
+          <span class="brand-name">Dev State</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="/games/">Games</a>
+        <a href="/articles/" aria-current="page">Danube Articles</a>
+        <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Docs <span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+        <a href="/about/">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+          <svg class="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg class="menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6l-12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="/games/">Games</a>
+        <a href="/articles/" aria-current="page">Danube Articles</a>
+        <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Docs &#8599;</a>
+        <a href="/about/">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container recovery">
+    <article>
+      <header class="prose">
+        <a class="series" href="/articles/">← Danube in Action</a>
+        <h1>Your AI agent analyzed 73 documents. Then it crashed.</h1>
+        <p class="intro">You asked an agent to classify 100 support tickets. It finishes ticket 73 and crashes before it can return a report. Does its replacement know to start at 74?</p>
+        <p>A <strong>worker</strong> is a Python process running the agent’s code. Worker A takes one task from a Danube queue covering all 100 documents. If A dies before confirming completion, Danube delivers that same task to worker B.</p>
+        <p>We ran this twice. The first time, B had only the original instructions. The second time, A saved each classification and sent Danube a <strong>checkpoint</strong> recording where it stopped and where to find the results. Try the crash to see which documents B analyzes in each run.</p>
+      </header>
+
+      <figure class="lab" aria-labelledby="lab-title">
+        <figcaption><strong id="lab-title">100 support tickets</strong><span>Interactive illustration · one tick per document</span></figcaption>
+        <svg viewBox="0 0 640 350" role="img" aria-labelledby="trace-title trace-desc">
+          <title id="trace-title">Recovery after document 73</title>
+          <desc id="trace-desc">A processes 73 documents. B processes all 100 without a checkpoint, or only 27 with a checkpoint and saved results.</desc>
+          <defs>
+            <pattern id="gaps" x="20" width="6" height="36" patternUnits="userSpaceOnUse"><rect width="1.6" height="36" fill="var(--bg-elevated)"/></pattern>
+            <g id="track"><rect width="600" height="32" fill="var(--border-strong)"/></g>
+            <g id="ticks"><rect width="600" height="32" fill="url(#gaps)"/></g>
+          </defs>
+          <text class="label" x="20" y="34">Worker A · both runs</text>
+          <text class="end" id="phase" x="620" y="34">Crashed at 73</text>
+          <g transform="translate(20 50)">
+            <use href="#track"/><rect width="438" height="32" fill="var(--accent)"/><use href="#ticks"/>
+          </g>
+          <path d="M458 44V89" stroke="var(--studio)" stroke-width="3"/>
+          <text x="20" y="111">1</text>
+          <text x="458" y="111" text-anchor="middle">73</text>
+          <text x="620" y="111" text-anchor="end">100</text>
+          <g id="waiting" style="display:none" text-anchor="middle">
+            <rect x="20" y="142" width="600" height="178" rx="14" fill="var(--surface)"/>
+            <text x="320" y="209" font-weight="700">27 documents left</text>
+            <text x="320" y="252">The batch is still unacknowledged.</text>
+          </g>
+          <g id="paths">
+            <text class="label" x="20" y="156">B · no checkpoint</text>
+            <text class="end" x="620" y="156">173 total</text>
+            <g transform="translate(20 170)">
+              <use href="#track"/><rect class="work" width="438" height="32" fill="var(--studio)"/>
+              <rect class="work tail" x="438" width="162" height="32" fill="var(--success)"/><use href="#ticks"/>
+            </g>
+            <text x="20" y="230">73 repeated</text><text x="620" y="230" text-anchor="end">27 new</text>
+            <text class="label" x="20" y="266">B · with checkpoint</text>
+            <text class="end" x="620" y="266">100 total</text>
+            <g transform="translate(20 280)">
+              <use href="#track"/><rect class="work" x="438" width="162" height="32" fill="var(--success)"/><use href="#ticks"/>
+            </g>
+            <text x="20" y="340">73 results reused</text><text x="620" y="340" text-anchor="end">27 new</text>
+          </g>
+        </svg>
+        <div class="controls" hidden>
+          <button type="button" id="crash">Crash worker A after 73</button>
+          <button type="button" id="reset">Reset</button>
+        </div>
+        <p id="status" aria-live="polite">Counting both workers, starting over took 173 analyses. Resuming took 100. Both reports were identical.</p>
+      </figure>
+
+      <section class="prose">
+        <h2>One queue message, 100 documents</h2>
+        <p>For this experiment, we generated 100 short support tickets covering billing, delivery, login and returns. A local Python function classifies each ticket by keyword. It stands in for a model call so you can repeat the test without an API key. The worker processes, broker and message deliveries are real.</p>
+        <p>Each run uses its own <code>task_queue</code> topic. Worker A receives the batch ID <code>brief-42</code> on the <code>workers</code> subscription. It extends the lease to give itself more time, then processes the documents in order. After document 73, we call <code>os._exit(42)</code>. The process exits without acknowledging the task or requesting a retry.</p>
+        <p>Worker B joins the same subscription. In both runs Danube redelivered the message at <strong>offset 0, delivery 2</strong>. The offset identifies the batch in the topic. Document 74 is a position inside that batch, and only the application knows what it means.</p>
+
+        <h2>How B finds document 74</h2>
+        <p>In the first run, A kept its classifications in memory. B had to repeat the first 73 analyses to build the report. In the second run, A wrote each result to a shared directory before calling <code>report_progress</code>. Here’s the order of operations inside the Python loop.</p>
+        <pre tabindex="0" aria-label="Save a classification before reporting progress"><code>path = folder / "brief-42" / f"{number}.json"
+path.write_text(json.dumps(row))
+state = json.dumps({"done": number, "results": "brief-42"}).encode()
+reply = await consumer.report_progress(msg, state, extension_ms=5_000)
+check(reply.accepted, "checkpoint rejected")</code></pre>
+        <figure>
+          <img src="/assets/img/articles/resilient-ai-agents/checkpoint.svg" width="700" height="294" alt="Worker A saves classifications 1 through 73 and reports the checkpoint. Danube redelivers the task with the directory reference. Worker B reads the saved results." />
+          <figcaption>Danube carries the last completed document number and directory name. The application stores the classifications.</figcaption>
+        </figure>
+        <p>B decodes <code>x-danube-checkpoint-b64</code> from the redelivered message, validates the reference and reads the 73 files. It classifies documents 74 through 100, writes the complete report and acknowledges the task.</p>
+        <p>The verifier compared the two reports byte for byte and checked every document ID and label. Both contained 25 tickets in each category. A separate call log confirmed that B ran the classifier only 27 times in the recovery run.</p>
+        <h2>What are 73 calls worth?</h2>
+        <p>Suppose each analysis costs $0.20 and takes 30 seconds, one document at a time. Avoiding 73 repeats would save <strong>$14.60 and 36 minutes 30 seconds</strong> of inference. These are illustrative estimates. We measured the analysis counts, and the local classifier made no paid requests.</p>
+        <p>Saving after every document adds a file write and a broker call each time. If those costs dominate, checkpoint in batches. With a checkpoint every ten documents, a crash after 73 would leave progress recorded through 70. B could resume at 71 and repeat just three analyses.</p>
+
+
+        <h2>Where recovery stops</h2>
+        <p>This experiment kills a worker and keeps the broker running. Danube holds up to 64 KiB of checkpoint data in dispatcher memory. A broker restart can lose that checkpoint. If recovery across broker restarts matters, store progress alongside the results under a stable task ID. Workers on separate machines also need access to the same storage.</p>
+        <p>There’s another failure window after a tool succeeds and before the worker records progress. If a tool sends an email or charges a card, a retry could repeat that action. Use a stable idempotency key such as the task ID plus step number when the receiving service supports it.</p>
+
+        <h2>What if the user cancels?</h2>
+        <p>A separate test calls <code>cancel_task_tree</code> for <code>brief-43</code> on the subtasks topic. It then publishes two children with different root IDs. The consumer skips the child of 43 and receives the child of 44 at offset 1. This checks how Danube handles a late arrival. Any external request already running still needs its own cancellation mechanism.</p>
+
+        <h2>Run both recoveries locally</h2>
+        <p>Use the <a href="https://danube-messaging.com/getting-started/local/">Danube executable</a> and Python 3.10 or later on Linux or WSL. One <a href="https://danube-messaging.com/getting-started/broker-modes/">standalone broker</a> is enough. The script starts and removes it for you. From the <a href="https://github.com/danube-messaging/danube-examples">examples repository</a>, run these commands.</p>
+        <pre tabindex="0" aria-label="Run the Python example"><code>cd resilient-ai-agents
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+bash run.sh</code></pre>
+        <p>Look for the two delivery counts, the 73 restored classifications and the final <code>PASS</code>. The script checks the exact sequence of document IDs as well as both reports. A correct report alone wouldn’t tell you if the agent repeated expensive work.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://github.com/danube-messaging/danube-examples/tree/main/resilient-ai-agents">Python example ↗</a>
+          <a class="btn btn-secondary" href="https://danube-messaging.com/ai-agents/overview/">Agent coordination docs ↗</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-line">
+      <span>&copy; 2026 Dev State &amp; DAL Design</span>
+      <a href="/games/">Games</a>
+      <a href="/articles/">Danube Articles</a>
+      <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Docs &#8599;</a>
+      <a href="/about/">About</a>
+      <a href="mailto:theelements-support@gmail.com">Game support</a>
+    </div>
+  </footer>
+</body>
+</html>
