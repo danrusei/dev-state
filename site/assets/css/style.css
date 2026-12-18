@@ -1031,15 +1031,13 @@ html[data-theme="light"] .theme-icon-moon {
   border-bottom: 1px solid var(--border);
 }
 
-.danube-intro img {
-  display: inline-block;
-  vertical-align: middle;
-  margin-right: .4rem;
-}
+.danube-intro p { display: flow-root; }
 
-.danube-intro strong {
-  color: var(--text);
-  font-size: 1.2em;
+.danube-intro img {
+  float: left;
+  width: min(38%, 164px);
+  height: auto;
+  margin: 0 1rem .25rem 0;
 }
 
 .articles p {
@@ -1412,6 +1410,7 @@ html[data-theme="light"] .theme-icon-moon {
   }
 
   .gallery-track { grid-auto-columns: 85%; }
+  .articles { padding-block: 1.5rem; }
   .studio-mark { width: 76px; height: auto; }
   .catalog-title { gap: .8rem; }
   [aria-labelledby="gallery-heading"] .section-header { gap: .75rem; }
