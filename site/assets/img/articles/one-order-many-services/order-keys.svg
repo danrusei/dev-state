@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 324" font-family="system-ui,sans-serif" font-size="22" text-anchor="middle">
+  <title>Order status events grouped by routing key</title>
+  <rect width="720" height="324" fill="#101a2b"/>
+  <text x="360" y="35" fill="#d0ddee">/shop/status · publish order</text>
+  <g transform="translate(75 87)" fill="#76d8ff"><rect x="-52" y="-35" width="104" height="70" rx="10" stroke="currentColor" color="#60cfff" fill="#182741"/><text y="-5" font-weight="700">101</text><text y="22">placed</text></g>
+  <g transform="translate(189 87)" fill="#c2aeff"><rect x="-52" y="-35" width="104" height="70" rx="10" stroke="currentColor" color="#b499ff" fill="#182741"/><text y="-5" font-weight="700">102</text><text y="22">placed</text></g>
+  <g transform="translate(303 87)" fill="#76d8ff"><rect x="-52" y="-35" width="104" height="70" rx="10" stroke="currentColor" color="#60cfff" fill="#182741"/><text y="-5" font-weight="700">101</text><text y="22">paid</text></g>
+  <g transform="translate(417 87)" fill="#c2aeff"><rect x="-52" y="-35" width="104" height="70" rx="10" stroke="currentColor" color="#b499ff" fill="#182741"/><text y="-5" font-weight="700">102</text><text y="22">paid</text></g>
+  <g transform="translate(531 87)" fill="#76d8ff"><rect x="-52" y="-35" width="104" height="70" rx="10" stroke="currentColor" color="#60cfff" fill="#182741"/><text y="-5" font-weight="700">101</text><text y="22">shipped</text></g>
+  <g transform="translate(645 87)" fill="#c2aeff"><rect x="-52" y="-35" width="104" height="70" rx="10" stroke="currentColor" color="#b499ff" fill="#182741"/><text y="-5" font-weight="700">102</text><text y="22">shipped</text></g>
+  <text x="360" y="162" fill="#cbd5e1">↓  Key-Shared · tracking  ↓</text>
+  <g transform="translate(0 208)" fill="#76d8ff">
+    <text x="95" y="0" font-weight="650">order-101</text><text x="95" y="29" font-size="18">status-a</text>
+    <path d="M170 0H636" stroke="#60cfff" stroke-width="2"/>
+    <rect x="182" y="-24" width="156" height="48" rx="10" fill="#20324a"/><text x="260" y="8">placed</text><rect x="358" y="-24" width="156" height="48" rx="10" fill="#20324a"/><text x="436" y="8">paid</text><rect x="534" y="-24" width="156" height="48" rx="10" fill="#20324a"/><text x="612" y="8">shipped</text>
+  </g>
+  <g transform="translate(0 275)" fill="#c2aeff">
+    <text x="95" y="0" font-weight="650">order-102</text><text x="95" y="29" font-size="18">status-b</text>
+    <path d="M170 0H636" stroke="#b499ff" stroke-width="2"/>
+    <rect x="182" y="-24" width="156" height="48" rx="10" fill="#20324a"/><text x="260" y="8">placed</text><rect x="358" y="-24" width="156" height="48" rx="10" fill="#20324a"/><text x="436" y="8">paid</text><rect x="534" y="-24" width="156" height="48" rx="10" fill="#20324a"/><text x="612" y="8">shipped</text>
+  </g>
+</svg>

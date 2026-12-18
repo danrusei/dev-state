@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One order, many services | Dev State</title>
+  <meta name="description" content="Compare Exclusive, Shared and Key-Shared subscriptions in Danube. Route six orders to three services, pause email and follow each order through its updates." />
+  <link rel="canonical" href="https://dev-state.com/articles/one-order-many-services/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="One order, many services | Dev State" />
+  <meta property="og:description" content="Compare Exclusive, Shared and Key-Shared subscriptions in Danube. Route six orders to three services, pause email and follow each order through its updates." />
+  <meta property="og:url" content="https://dev-state.com/articles/one-order-many-services/" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <script>try{if(localStorage.getItem("devstate-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <script src="/assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="/articles/one-order-many-services/orders.css" />
+  <script defer src="/articles/one-order-many-services/orders.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Dev State home">
+        <img src="/assets/img/favicon.svg" alt="" width="32" height="32" />
+        <span class="brand-text">
+          <span class="brand-name">Dev State</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="/games/">Games</a>
+        <a href="/articles/" aria-current="page">Danube Articles</a>
+        <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Docs <span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+        <a href="/about/">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+          <svg class="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg class="menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6l-12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="/games/">Games</a>
+        <a href="/articles/" aria-current="page">Danube Articles</a>
+        <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Docs &#8599;</a>
+        <a href="/about/">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container orders">
+    <article>
+      <header class="prose">
+        <a class="series" href="/articles/">← Danube in Action</a>
+        <h1>One order, many services</h1>
+        <p class="intro">Checkout publishes order 104 once. Payments needs to charge it, notifications needs to send a receipt, and inventory needs to reserve the items. If inventory has three workers, how do you give each service the order without asking all three workers to reserve it?</p>
+        <p>In Danube, a <strong>topic</strong> is a stream of events. A <strong>subscription</strong> is a named way to read that stream and remember how far you’ve read. A <strong>consumer</strong>, or worker, is a process that reads messages through a subscription.</p>
+        <p>The <strong>subscription name</strong> determines which consumers share progress. The <strong>subscription type</strong> determines how Danube distributes deliveries among those consumers.</p>
+        <p>We’ll use two <strong>Exclusive</strong> subscriptions, one for payments and one for notifications. Each allows one consumer at a time. A third subscription, inventory, is <strong>Shared</strong>. Its three workers divide the orders.</p>
+      </header>
+
+      <figure class="shop" aria-labelledby="shop-title">
+        <figcaption><strong id="shop-title">Three subscriptions, five consumers</strong><span>Interactive illustration</span></figcaption>
+        <svg viewBox="0 0 640 508" role="img" aria-labelledby="flow-title flow-description">
+          <title id="flow-title">Two Exclusive subscriptions and one Shared subscription</title>
+          <desc id="flow-description">Payments and notifications each receive orders 101 through 106. Three inventory workers split the six orders between them.</desc>
+          <rect x="10" y="7" width="620" height="66" rx="14" class="source"/>
+          <path d="M25 73V296M25 130H45M25 222H45M25 296H45" class="branch"/>
+          <rect x="39" y="266" width="591" height="237" rx="14" class="shared"/>
+          <path d="M59 315V466M59 346H77M59 406H77M59 466H77" class="branch"/>
+          <text x="54" y="304" font-weight="700">inventory · Shared</text>
+          <g id="row-orders" transform="translate(0 40)">
+            <text class="name" x="28" y="7">/shop/orders</text>
+
+            <g class="ticket delivered" transform="translate(252 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">101</text></g>
+            <g class="ticket delivered" transform="translate(315 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">102</text></g>
+            <g class="ticket delivered" transform="translate(378 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">103</text></g>
+            <g class="ticket delivered" transform="translate(441 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">104</text></g>
+            <g class="ticket delivered" transform="translate(504 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">105</text></g>
+            <g class="ticket delivered" transform="translate(567 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">106</text></g>
+          </g>
+          <g id="row-pay" transform="translate(0 130)">
+            <text class="name" x="54" y="-4">payments</text>
+            <text x="54" y="22" class="kind">Exclusive</text>
+            <g class="ticket delivered" transform="translate(252 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">101</text></g>
+            <g class="ticket delivered" transform="translate(315 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">102</text></g>
+            <g class="ticket delivered" transform="translate(378 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">103</text></g>
+            <g class="ticket delivered" transform="translate(441 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">104</text></g>
+            <g class="ticket delivered" transform="translate(504 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">105</text></g>
+            <g class="ticket delivered" transform="translate(567 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">106</text></g>
+          </g>
+          <g id="row-mail" transform="translate(0 222)">
+            <text class="name" x="54" y="-4">notifications</text>
+            <text x="54" y="22" class="kind">Exclusive</text>
+            <g class="ticket delivered" transform="translate(252 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">101</text></g>
+            <g class="ticket delivered" transform="translate(315 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">102</text></g>
+            <g class="ticket delivered" transform="translate(378 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">103</text></g>
+            <g class="ticket delivered" transform="translate(441 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">104</text></g>
+            <g class="ticket delivered" transform="translate(504 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">105</text></g>
+            <g class="ticket delivered" transform="translate(567 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">106</text></g>
+          </g>
+          <g id="row-a" transform="translate(0 346)">
+            <text class="name" x="86" y="7">stock-a</text>
+
+            <g class="ticket delivered" transform="translate(252 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">101</text></g>
+            <g class="ticket empty" transform="translate(315 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">102</text></g>
+            <g class="ticket empty" transform="translate(378 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">103</text></g>
+            <g class="ticket delivered" transform="translate(441 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">104</text></g>
+            <g class="ticket empty" transform="translate(504 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">105</text></g>
+            <g class="ticket empty" transform="translate(567 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">106</text></g>
+          </g>
+          <g id="row-b" transform="translate(0 406)">
+            <text class="name" x="86" y="7">stock-b</text>
+
+            <g class="ticket empty" transform="translate(252 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">101</text></g>
+            <g class="ticket delivered" transform="translate(315 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">102</text></g>
+            <g class="ticket empty" transform="translate(378 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">103</text></g>
+            <g class="ticket empty" transform="translate(441 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">104</text></g>
+            <g class="ticket delivered" transform="translate(504 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">105</text></g>
+            <g class="ticket empty" transform="translate(567 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">106</text></g>
+          </g>
+          <g id="row-c" transform="translate(0 466)">
+            <text class="name" x="86" y="7">stock-c</text>
+
+            <g class="ticket empty" transform="translate(252 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">101</text></g>
+            <g class="ticket empty" transform="translate(315 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">102</text></g>
+            <g class="ticket delivered" transform="translate(378 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">103</text></g>
+            <g class="ticket empty" transform="translate(441 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">104</text></g>
+            <g class="ticket empty" transform="translate(504 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">105</text></g>
+            <g class="ticket delivered" transform="translate(567 0)"><rect x="-27" y="-20" width="54" height="40" rx="8"/><text y="7">106</text></g>
+          </g>
+        </svg>
+        <div class="tools" hidden>
+          <button type="button" id="publish">Publish 103</button>
+          <button type="button" id="pause">Pause notifications</button>
+          <button type="button" id="reset">Reset</button>
+        </div>
+        <p id="status" aria-live="polite">Read down column 104. Payments and notifications each received it. Only stock-a received it for inventory.</p>
+      </figure>
+
+      <section class="prose">
+        <h2>Follow order 104 down one column</h2>
+        <p>We published six order IDs to the reliable topic <code>/shop/orders</code>. Each CLI process printed and acknowledged its messages. The example doesn’t process real payments, reserve goods or send email.</p>
+        <p>In our run, order 104 went to <code>pay-app</code>, <code>email-b</code> and <code>stock-a</code>. That’s three deliveries because there are three independent subscriptions. This pattern is called <strong>fan-out</strong>.</p>
+        <table>
+          <caption>How the CLI maps each service to a Danube subscription</caption>
+          <thead><tr><th>Name <code>-s</code></th><th>Type <code>-t</code></th><th>Consumer <code>-n</code></th></tr></thead>
+          <tbody>
+            <tr><td>payments</td><td>exclusive</td><td>pay-app</td></tr>
+            <tr><td>notifications</td><td>exclusive</td><td>email-a, later email-b</td></tr>
+            <tr><td>inventory</td><td>shared</td><td>stock-a, stock-b, stock-c</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Exclusive applies to one subscription.</strong> Payments can read 104 at the same time as notifications because they use different names. What you can’t do is connect a second active consumer to the same Exclusive subscription.</p>
+        <p>To scale inventory, keep <code>-s inventory</code> and <code>-t shared</code> the same for every worker. Change only the consumer name. For example, the third worker joins with the following command. Each process stops after two deliveries to keep the demo short.</p>
+        <pre tabindex="0" aria-label="Third consumer on the inventory subscription"><code>danube consume /shop/orders -s inventory -t shared \
+  -n stock-c --initial-position earliest --limit 2 -o jsonl</code></pre>
+        <p>In one run, A received 101 and 104, B received 102 and 105, and C received 103 and 106. In another, B and C traded assignments. The diagram shows the first run. Shared delivery doesn’t guarantee equal load or a particular worker for a given order.</p>
+        <p>Giving each worker its own <em>subscription</em> name would give each one all six orders. Even with Shared, a worker can fail before acknowledging a message and cause a redelivery. Use a stable order ID to make reservation writes safe to repeat.</p>
+
+        <h2>How does email catch up?</h2>
+        <p>We stopped <code>email-a</code> after it acknowledged 102. Payments and inventory finished all six orders while notifications was offline. The replacement process had a new consumer name but reused the original subscription.</p>
+        <pre tabindex="0" aria-label="Resume notifications on its saved subscription"><code>danube consume /shop/orders -s notifications -t exclusive \
+  -n email-b --initial-position earliest --limit 4 -o jsonl</code></pre>
+        <p>Danube delivered 103 through 106. The <code>earliest</code> option controls where a <em>new</em> subscription starts. An existing subscription resumes from its saved position.</p>
+
+        <h2>When Shared isn’t enough</h2>
+        <p>So far each order was a single message. Now imagine three updates for the same order. With Shared, one worker could still be processing <code>paid</code> while another starts <code>shipped</code>. Exclusive would serialize all orders through one consumer. How can two orders progress independently while each keeps its own sequence?</p>
+        <p>That’s what the <strong>Key-Shared subscription type</strong> is for. In the second experiment, we create a separate topic, <code>/shop/status</code>. Both consumers join one subscription named <code>tracking</code> with <code>-t key-shared</code>. The producer gives every update for the same order the same routing key.</p>
+        <figure>
+          <img src="/assets/img/articles/one-order-many-services/order-keys.svg" width="720" height="324" alt="Six updates interleaved on the status topic pass through the Key-Shared tracking subscription. Consumer status-a gets order 101 and status-b gets 102, each in placed, paid, shipped order."/>
+          <figcaption>One subscription, two consumers. Each row follows a routing key through its three updates.</figcaption>
+        </figure>
+        <p>Here are two excerpts from the run. The consumer listens in one terminal and the producer sends updates from another. The second consumer uses the same subscription and type, with <code>-n status-b</code> and <code>--key-filter order-102</code>.</p>
+        <pre tabindex="0" aria-label="Key-Shared subscription and a matching message"><code>danube consume /shop/status -s tracking -t key-shared \
+  -n status-a --key-filter order-101 --initial-position earliest --limit 3 -o jsonl
+
+danube produce /shop/status --key order-101 -m 101-paid</code></pre>
+        <p>On a reliable topic, Danube waits for an acknowledgement of the current event before delivering the next event for that key. While 101 waits, 102 can advance. We interleaved both orders and verified that each consumer received <code>placed → paid → shipped</code> in sequence.</p>
+        <p>The explicit filters make the worker assignments predictable for this demonstration. For an open-ended stream of orders, omit them and let Danube assign keys. When you use filters, a key matching no consumer is skipped by that subscription.</p>
+
+        <h2>Run the shop locally</h2>
+        <p>On Linux or WSL, install the <a href="https://danube-messaging.com/getting-started/local/">Danube executable</a> and run the following in Bash. The script starts a temporary <a href="https://danube-messaging.com/getting-started/broker-modes/">standalone broker</a>. You don’t need an SDK or Docker.</p>
+        <pre tabindex="0" aria-label="Run the CLI example"><code>git clone https://github.com/danube-messaging/danube-examples.git
+cd danube-examples/one-order-many-services
+bash run.sh</code></pre>
+        <p>Look for the three inventory lists and the four IDs printed by <code>email-b</code>. The script checks the IDs and status sequences before printing <code>PASS</code> and cleaning up. To see what happens when processing fails, try the <a href="/articles/worker-recovery/">retry and dead-letter example</a>.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://github.com/danube-messaging/danube-examples/tree/main/one-order-many-services">CLI example ↗</a>
+          <a class="btn btn-secondary" href="https://danube-messaging.com/concepts/subscriptions/">Subscription guide ↗</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-line">
+      <span>&copy; 2026 Dev State &amp; DAL Design</span>
+      <a href="/games/">Games</a>
+      <a href="/articles/">Danube Articles</a>
+      <a href="https://danube-messaging.com" target="_blank" rel="noopener noreferrer">Danube Docs &#8599;</a>
+      <a href="/about/">About</a>
+      <a href="mailto:theelements-support@gmail.com">Game support</a>
+    </div>
+  </footer>
+</body>
+</html>
