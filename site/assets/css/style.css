@@ -749,6 +749,19 @@ html[data-theme="light"] .theme-icon-moon {
 .gallery-track.is-moving { scroll-snap-type: none; }
 .gallery-track .gallery-trigger:active { cursor: grabbing; }
 
+.game-trailer {
+  max-width: 900px;
+}
+
+.game-trailer iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: #000;
+}
+
 .gallery-item {
   margin: 0;
   scroll-snap-align: start;
